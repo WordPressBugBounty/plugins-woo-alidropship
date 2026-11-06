@@ -363,7 +363,7 @@ class VI_WOO_ALIDROPSHIP_Admin_Imported {
 
 	public function screen_options_page_imported() {
 		add_screen_option( 'per_page', array(
-			'label'   => esc_html__( 'Number of items per page', 'wp-admin' ),
+			'label'   => esc_html__('Number of items per page', 'woo-alidropship'),
 			'default' => 5,
 			'option'  => 'vi_wad_imported_per_page'
 		) );

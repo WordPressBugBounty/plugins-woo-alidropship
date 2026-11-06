@@ -200,7 +200,7 @@ class VI_WOO_ALIDROPSHIP_Admin_Error_Images {
 	 */
 	public function screen_options_page() {
 		add_screen_option( 'per_page', array(
-			'label'   => esc_html__( 'Number of items per page', 'wp-admin' ),
+			'label'   => esc_html__('Number of items per page', 'woo-alidropship'),
 			'default' => 10,
 			'option'  => 'vi_wad_error_images_per_page'
 		) );

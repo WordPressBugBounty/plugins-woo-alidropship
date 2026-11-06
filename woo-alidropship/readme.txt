@@ -345,6 +345,10 @@ You can distinguish between AliExpress orders with your initial store orders and
 
 == Changelog ==
 
+2026.11.06 - version 2.2.7
+- Fixed: Incorrect text domain in translation function calls
+- Updated: VillaTheme support
+
 2026.10.29 - version 2.2.6
 - Fixed: Checkout 'English only' validation for billing/shipping names and city now allows spaces
 - Fixed: AliExpress shipping cost conversion for non-USD freight (including RUB custom exchange rate)

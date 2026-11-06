@@ -1032,7 +1032,7 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 				$return_carrier = array(
 					'name'               => 'Aliexpress Standard Shipping',
 					'slug'               => 'aliexpress-standard-shipping',
-					'url'                => 'https://global.cainiao.com/detail.htm?mailNoList={tracking_number}',
+					'url'                => 'https://global.cainiao.com/newDetail.htm?mailNoList={tracking_number}',
 					'country'            => 'Global',
 					'active'             => '',
 					'tracking_more_slug' => 'cainiao',
