@@ -160,7 +160,6 @@ class VI_WOO_ALIDROPSHIP_DATA {
 			'fields'         => 'ids'
 		) );
 
-		//		$the_query = new WP_Query( $args );
 		$the_query = VI_WOO_ALIDROPSHIP_DATA::is_ald_table() ? new Ali_Product_Query( $args ) : new WP_Query( $args );
 
 		if ( $the_query->have_posts() ) {
@@ -840,7 +839,6 @@ class VI_WOO_ALIDROPSHIP_DATA {
 			'orderby'        => 'meta_value_num',
 			'posts_per_page' => - 1,
 		);
-		//		$the_query    = new WP_Query( $args_publish );
 		$the_query = VI_WOO_ALIDROPSHIP_DATA::is_ald_table() ? new Ali_Product_Query( $args_publish ) : new WP_Query( $args_publish );
 
 		$total = isset( $the_query->post_count ) ? $the_query->post_count : 0;
@@ -1567,10 +1565,6 @@ class VI_WOO_ALIDROPSHIP_DATA {
 		if ( $status === 'to_order' ) {
 			$query .= " AND {$woocommerce_order_itemmeta}.meta_value=''";
 		}
-		//		else {
-		//			$query = "FROM {$posts} LEFT JOIN {$woocommerce_order_items} ON {$posts}.ID={$woocommerce_order_items}.order_id LEFT JOIN {$woocommerce_order_itemmeta} ON {$woocommerce_order_items}.order_item_id={$woocommerce_order_itemmeta}.order_item_id left JOIN `{$postmeta}` on `{$woocommerce_order_itemmeta}`.`meta_value`=`{$postmeta}`.`post_id` WHERE `{$woocommerce_order_itemmeta}`.`meta_key`='_product_id' and `{$postmeta}`.`meta_key`='_vi_wad_aliexpress_product_id' ";
-		//		}
-
 		if ( $count ) {
 			$query = "SELECT COUNT({$select}) {$query}";
 
@@ -1595,11 +1589,8 @@ class VI_WOO_ALIDROPSHIP_DATA {
 		$country_code = strtolower( $country_code );
 		$rates        = array(
 			/*US*/
-			//			'us' => 10,
 			/*New Zealand*/
-			//			'nz' => 15,
 			/*Australia*/
-			//			'au' => 10,
 			/*EU*/
 			'at' => 20,
 			'be' => 21,
@@ -1627,7 +1618,6 @@ class VI_WOO_ALIDROPSHIP_DATA {
 			'ch' => 7.7,
 			'cy' => 19,
 			/*United Kingdom*/
-			//			'uk' => 20,
 		);
 
 		return isset( $rates[ $country_code ] ) ? $rates[ $country_code ] / 100 : '';

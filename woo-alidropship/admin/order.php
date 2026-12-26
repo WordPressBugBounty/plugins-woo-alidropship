@@ -25,7 +25,6 @@ class VI_WOO_ALIDROPSHIP_Admin_Order {
 		add_filter( 'views_woocommerce_page_wc-orders', array( $this, 'wc_orders_ali_filter' ) );
 		add_action( 'woocommerce_order_actions_end', array( $this, 'order_ali_button' ) );
 
-//		add_filter( 'woocommerce_shop_order_search_fields', array( $this, 'woocommerce_shop_order_search_ali_order' ) );
 		add_filter( 'posts_where', array( $this, 'posts_where' ), 1, 2 );
 		add_filter( 'woocommerce_orders_table_query_clauses', [ $this, 'add_items_query' ] );
 		add_filter( 'woocommerce_order_list_table_prepare_items_query_args', [ $this, 'add_order_filter_status' ] );
@@ -635,14 +634,6 @@ class VI_WOO_ALIDROPSHIP_Admin_Order {
 			$query            .= " WHERE wp_posts.post_status IN ( '$order_stt' )AND $t_order_itemmeta.meta_key='_vi_wad_aliexpress_order_id' AND $t_order_itemmeta.meta_value=''";
 			$where            .= " AND $wpdb->posts.ID IN( $query)";
 		}
-
-		//		if ( is_search() ) {
-		//			if ( ! empty( $_GET['vi_wad_order_stt'] ) ) {
-		//				$stt   = sanitize_text_field( $_GET['vi_wad_order_stt'] );
-		//				$where .= " AND $wpdb->posts.ID IN(";
-		//				$where .= " SELECT  $wpdb->posts.ID FROM  $wpdb->posts LEFT JOIN $t_order_items ON $wpdb->posts.ID=$t_order_items.order_id LEFT JOIN $t_order_itemmeta ON $t_order_items.order_item_id=$t_order_itemmeta.order_item_id WHERE $t_order_itemmeta.meta_key='_vi_wad_aliexpress_order_item_status' AND $t_order_itemmeta.meta_value='{$stt}')";
-		//			}
-		//		}
 
 		return $where;
 	}

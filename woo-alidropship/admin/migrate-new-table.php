@@ -45,9 +45,6 @@ class VI_WOO_ALIDROPSHIP_Admin_Migrate_New_Table {
 
 	public function background_process() {
 		self::$migrate_process = new VI_WOO_ALIDROPSHIP_BACKGROUND_MIGRATE_NEW_TABLE();
-		if ( ! self::$migrate_process->is_queue_empty() || self::$migrate_process->is_process_running() ) {
-//			error_log( print_r( $migrate_process, true ) );
-		}
 	}
 
 	public static function migrate_process() {

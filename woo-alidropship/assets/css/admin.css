@@ -186,10 +186,6 @@ td.vi-wad.relative {
     margin-top: 14px;
 }
 
-#vi-wad-setup-wizard .vi-ui.segment {
-    /*padding: 1em;*/
-}
-
 #vi-wad-setup-wizard .vi-wad-step-1 .vi-ui.table tr td, #vi-wad-setup-wizard .vi-wad-step-2 .vi-ui.table tr td {
     border-top: none;
     vertical-align: top;
@@ -230,7 +226,6 @@ td.vi-wad.relative {
 }
 
 #vi-wad-setup-wizard .vi-wad-skip-btn {
-    /*text-align: center;*/
     float: left;
 }
 
@@ -387,4 +382,32 @@ tbody.vi-wad-format-price-rules-container.ui-sortable > tr:hover .vi-wad-format-
     height: 100%;
     display: flex;
     align-items: center;
+}
+
+.vi-wad-ai-settings .vi-wad-ai-section-title {
+    margin-block: 24px 4px;
+    padding-block-end: 8px;
+    border-block-end: 1px solid #e6e6e6;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111;
+    text-align: start;
+}
+
+.vi-wad-ai-settings .vi-wad-ai-section-title:first-child {
+    margin-block-start: 0;
+}
+
+.vi-wad-ai-settings .vi-wad-ai-subtitle {
+    margin-block: 20px 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111;
+    text-align: start;
+}
+
+.vi-wad-ai-settings .vi-wad-ai-section-desc {
+    margin-block: 0 12px;
+    color: #666;
+    text-align: start;
 }

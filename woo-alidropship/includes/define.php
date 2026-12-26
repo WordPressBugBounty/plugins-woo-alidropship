@@ -29,6 +29,7 @@ $require_files=[
 	VI_WOO_ALIDROPSHIP_ADMIN =>['class-villatheme-admin-show-message.php'],
 	VI_WOO_ALIDROPSHIP_INCLUDES =>[
 		'functions.php',
+		'class/helper-functions.php',
 		'class-ald-post.php',
 		'support.php',
 		'wp-async-request.php',

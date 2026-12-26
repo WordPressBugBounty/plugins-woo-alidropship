@@ -63,7 +63,6 @@ if ( ! class_exists( 'Vi_WAD_Background_Download_Description' ) ) {
 		 */
 		protected function complete() {
 			// Show notice to user or perform some other arbitrary task...
-//			add_action('admin_init','');
 			parent::complete();
 		}
 

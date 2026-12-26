@@ -3,8 +3,8 @@ Contributors: villatheme, mrt3vn
 Donate link: http://www.villatheme.com/donate
 Tags: alidropship, dropship, alidropship woo, aliexpress dropshipping plugin, aliexpress dropshipping
 Requires at least: 6.2
-Tested up to: 7.1
-WC tested up to: 11.2
+Tested up to: 7.2
+WC tested up to: 11.4
 WC requires at least: 7.0
 Requires PHP: 7.4
 Stable tag: trunk
@@ -344,6 +344,17 @@ You can distinguish between AliExpress orders with your initial store orders and
 6. AliExpress single detail page
 
 == Changelog ==
+
+2026.12.26 - version 2.2.9
+- Fixed: Reuse an existing global attribute when WooCommerce reports the attribute slug already exists
+- Fixed: Import List Gallery tab marks the correct product gallery images as selected when the tab is opened
+- Fixed: REST auth order routes require shop order capability instead of product create
+- Fixed: Order link matching ignores empty AliExpress product IDs
+- Fixed: REST request_order uses read order permission; response_order and sync update paths check edit per order ID
+
+2026.11.20 - version 2.2.8
+- Updated: Remove unused AliExpress draft payload from ALD tables after a product is imported to WooCommerce
+
 
 2026.11.06 - version 2.2.7
 - Fixed: Incorrect text domain in translation function calls

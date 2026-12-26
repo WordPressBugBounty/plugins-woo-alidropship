@@ -225,18 +225,10 @@ if ( ! class_exists( 'VIALD_CLASS_Parse_Ali_Data' ) ) {
 
 										if ( $is_ru ) {
 											foreach ($skuPropertyValues as $j => $j_item){
-//											for ( $j = 0; $j < count( $skuPropertyValues ); $j ++ ) {
 												$skuPropertyValue = $skuPropertyValues[ $j ];
 												$propertyValueId  = $skuPropertyValue['id'];
-//												$propertyValueId          = "{$attr_parent_id}:{$org_propertyValueId}";
 												$propertyValueName        = $skuPropertyValue['name'];
 												$propertyValueDisplayName = $skuPropertyValue['displayName'];
-												if ( in_array( $propertyValueDisplayName, $listAttributesDisplayNames ) ) {
-//													$propertyValueDisplayName = "{$propertyValueDisplayName}-{$org_propertyValueId}";
-												}
-												if ( in_array( $propertyValueName, $propertyValueNames ) ) {
-//													$propertyValueName = "{$propertyValueName}-{$org_propertyValueId}";
-												}
 												$listAttributesNames[ $propertyValueId ]        = $skuPropertyName;
 												$listAttributesDisplayNames[ $propertyValueId ] = $propertyValueDisplayName;
 												$propertyValueNames[ $propertyValueId ]         = $propertyValueName;
@@ -259,7 +251,6 @@ if ( ! class_exists( 'VIALD_CLASS_Parse_Ali_Data' ) ) {
 											}
 										} else {
 											foreach ($skuPropertyValues as $j => $j_item){
-//											for ( $j = 0; $j < count( $skuPropertyValues ); $j ++ ) {
 												$skuPropertyValue         = $skuPropertyValues[ $j ];
 												$org_propertyValueId      = $skuPropertyValue['id'];
 												$propertyValueId          = "{$attr_parent_id}:{$org_propertyValueId}";
@@ -312,7 +303,6 @@ if ( ! class_exists( 'VIALD_CLASS_Parse_Ali_Data' ) ) {
 										if(isset($j_item['salable']) && !$j_item['salable']){
 											continue;
 										}
-//	                                for ( $j = 0; $j < count( $skuPriceList ); $j ++ ) {
 										$temp = array(
 											'skuId'              => isset( $skuPriceList[ $j ]['skuIdStr'] ) ? strval( $skuPriceList[ $j ]['skuIdStr'] ) : strval( $skuPriceList[ $j ]['skuId'] ),
 											'skuAttr'            => isset( $skuPriceList[ $j ]['skuAttr'] ) ? $skuPriceList[ $j ]['skuAttr'] : '',
@@ -339,7 +329,6 @@ if ( ! class_exists( 'VIALD_CLASS_Parse_Ali_Data' ) ) {
 
 											if ( $is_ru ) {
 												foreach ($attrIds as $k => $k_item){
-//				                                for ( $k = 0; $k < count( $attrIds ); $k ++ ) {
 													$propertyValueId = $attrIds[ $k ];
 
 													if ( isset( $listAttributesDisplayNames[ $propertyValueId ] ) ) {
@@ -357,7 +346,6 @@ if ( ! class_exists( 'VIALD_CLASS_Parse_Ali_Data' ) ) {
 											} else {
 												$parent_attrIds = explode( ';', $temp['skuAttr'] );
 												foreach ($attrIds as $k => $k_item){
-//				                                for ( $k = 0; $k < count( $attrIds ); $k ++ ) {
 													$propertyValueId = explode( ':', $parent_attrIds[ $k ] )[0] . ':' . $attrIds[ $k ];
 
 													if ( isset( $listAttributesDisplayNames[ $propertyValueId ] ) ) {
@@ -484,7 +472,6 @@ if ( ! class_exists( 'VIALD_CLASS_Parse_Ali_Data' ) ) {
 					$ignore_ship_from_default_id = '';
 					if ( is_array( $productSKUPropertyList ) && !empty( $productSKUPropertyList ) ) {
 						foreach ($productSKUPropertyList as $i => $i_item){
-//						for ( $i = 0; $i < count( $productSKUPropertyList ); $i ++ ) {
 							$images            = array();
 							$skuPropertyValues = $productSKUPropertyList[ $i ]['skuPropertyValues'];
 							$attr_parent_id    = $productSKUPropertyList[ $i ]['skuPropertyId'];
@@ -506,7 +493,6 @@ if ( ! class_exists( 'VIALD_CLASS_Parse_Ali_Data' ) ) {
 								'position' => $i,
 							);
 							foreach ($skuPropertyValues as $j => $j_item){
-//							for ( $j = 0; $j < count( $skuPropertyValues ); $j ++ ) {
 								$skuPropertyValue                               = $skuPropertyValues[ $j ];
 								$org_propertyValueId                            = $skuPropertyValue['propertyValueId'] ? $skuPropertyValue['propertyValueId'] : $skuPropertyValue['propertyValueIdLong'];
 								$propertyValueId                                = "{$attr_parent_id}:{$org_propertyValueId}";
@@ -550,7 +536,6 @@ if ( ! class_exists( 'VIALD_CLASS_Parse_Ali_Data' ) ) {
 						if(isset($j_item['salable']) && !$j_item['salable']){
 							continue;
 						}
-//					for ( $j = 0; $j < count( $skuPriceList ); $j ++ ) {
 						$temp = array(
 							'skuId'              => isset( $skuPriceList[ $j ]['skuIdStr'] ) ? strval( $skuPriceList[ $j ]['skuIdStr'] ) : strval( $skuPriceList[ $j ]['skuId'] ),
 							'skuAttr'            => isset( $skuPriceList[ $j ]['skuAttr'] ) ? $skuPriceList[ $j ]['skuAttr'] : '',
@@ -573,7 +558,6 @@ if ( ! class_exists( 'VIALD_CLASS_Parse_Ali_Data' ) ) {
 							}
 
 							foreach ($attrIds as $k => $k_item){
-//                            for ( $k = 0; $k < count( $attrIds ); $k ++ ) {
 								$propertyValueId = explode( ':', $parent_attrIds[ $k ] )[0] . ':' . $attrIds[ $k ];
 								if ( isset( $listAttributesDisplayNames[ $propertyValueId ] ) ) {
 									$temAttr[ $attributes['list_attributes_slugs'][ $propertyValueId ] ]    = $listAttributesDisplayNames[ $propertyValueId ];
@@ -951,22 +935,6 @@ if ( ! class_exists( 'VIALD_CLASS_Parse_Ali_Data' ) ) {
 								continue;
 							}
 
-							/*
-							02-05-2025: Remove old attribute fetching method
-							foreach ($attrIds as $k => $k_item){
-								$propertyValueId = explode( ':', $parent_attrIds[ $k ] )[0] . ':' . $k_item;
-
-								if ( isset( $listAttributesDisplayNames[ $propertyValueId ] ) ) {
-									$temAttr[ $attributes['list_attributes_slugs'][ $propertyValueId ] ] = $listAttributesDisplayNames[ $propertyValueId ];
-									$temAttrSub[ $attributes['list_attributes_slugs'][ $propertyValueId ] ] = $propertyValueNames[ $propertyValueId ];
-									if ( ! empty( $attributes['variation_images'][ $propertyValueId ] ) ) {
-										$temp['image'] = $attributes['variation_images'][ $propertyValueId ];
-									}
-								}
-								if ( ! empty( $listAttributes[ $propertyValueId ]['ship_from'] ) ) {
-									$temp['ship_from'] = $listAttributes[ $propertyValueId ]['ship_from'];
-								}
-							}*/
 							/* 05-02-2025: New value, split directly from sku to get correct order */
 							foreach ($parent_attrIds as $k => $k_item) {
 								$TempPropertyValueId = explode('#', $k_item)[0] ?? '';/*Remove attribute name from string, get only code. eg: 5:200000990#OPEN*/

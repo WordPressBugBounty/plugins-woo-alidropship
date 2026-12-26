@@ -404,13 +404,18 @@ class VI_WOO_ALIDROPSHIP_Admin_Imported {
 			$keyword          = isset( $_GET['vi_wad_search'] ) ? sanitize_text_field( $_GET['vi_wad_search'] ) : '';// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$vi_wad_search_id = isset( $_GET['vi_wad_search_woo_id'] ) ? sanitize_text_field( $_GET['vi_wad_search_woo_id'] ) : '';// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			if ( $vi_wad_search_id ) {
+                if ( empty( $_GET['post_status'] ) ){
+                    $args['post_status'] =['publish','trash'];
+                }
 				$args['meta_value']     = $vi_wad_search_id;// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 				$args['posts_per_page'] = 1;
 				$keyword                = '';
 			} else if ( $keyword ) {
+                if ( empty( $_GET['post_status'] ) ){
+                    $args['post_status'] =['publish','trash'];
+                }
 				$args['s'] = $keyword;
 			}
-			//			$the_query     = new WP_Query( $args );
 			$the_query     = VI_WOO_ALIDROPSHIP_DATA::is_ald_table() ? new Ali_Product_Query( $args ) : new WP_Query( $args );
 			$count         = $the_query->found_posts;
 			$total_page    = $the_query->max_num_pages;

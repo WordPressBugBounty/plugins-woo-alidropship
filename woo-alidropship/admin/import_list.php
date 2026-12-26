@@ -70,7 +70,6 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 					$woocommerce_currency_symbol = get_woocommerce_currency_symbol( $woocommerce_currency );
 					$manage_stock                = self::$settings->get_params( 'manage_stock' );
 					$use_different_currency      = false;
-//					$variations                  = self::get_product_variations( $product_id );
 					$decimals = wc_get_price_decimals();
 					if ( $decimals < 1 ) {
 						$decimals = 1;
@@ -416,7 +415,6 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 		}
 		if ( $page === 'woo-alidropship-import-list' ) {
 			VI_WOO_ALIDROPSHIP_Admin_Settings::enqueue_semantic();
-//			wp_enqueue_script( 'jquery-ui-sortable' );
 			wp_enqueue_style( 'woo-alidropship-admin-style', VI_WOO_ALIDROPSHIP_CSS . 'import-list.css', '', VI_WOO_ALIDROPSHIP_VERSION );
 			wp_enqueue_script( 'woo-alidropship-import-list', VI_WOO_ALIDROPSHIP_JS . 'import-list.js', array( 'jquery', 'jquery-ui-sortable' ), VI_WOO_ALIDROPSHIP_VERSION, false );
 			wp_localize_script( 'woo-alidropship-import-list', 'vi_wad_import_list_params', array(
@@ -448,210 +446,24 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 			'override-description'    => esc_html__( 'Replace description and short description', 'woo-alidropship' ),
 			'override-hide'           => wp_kses_post( __( 'Save my choices and do not show these options again(you can still change this in <a target="_blank" href="admin.php?page=woo-alidropship#/override">plugin settings</a>).', 'woo-alidropship' ) ),
 		);
-		?>
-        <div class="<?php echo esc_attr( self::set( array(
-			'override-product-options-container',
-			'hidden'
-		) ) ) ?>">
-            <div class="<?php echo esc_attr( self::set( 'override-product-overlay' ) ) ?>"></div>
-            <div class="<?php echo esc_attr( self::set( 'override-product-options-content' ) ) ?>">
-                <div class="<?php echo esc_attr( self::set( 'override-product-options-content-header' ) ) ?>">
-                    <h2>
-                        <span class="<?php echo esc_attr( self::set( 'override-product-text-override' ) ) ?>"><?php esc_html_e( 'Override: ', 'woo-alidropship' ) ?></span><span
-                                class="<?php echo esc_attr( self::set( 'override-product-text-reimport' ) ) ?>"><?php esc_html_e( 'Reimport: ', 'woo-alidropship' ) ?></span><span
-                                class="<?php echo esc_attr( self::set( 'override-product-text-map-existing' ) ) ?>"><?php esc_html_e( 'Import & map existing Woo product: ', 'woo-alidropship' ) ?></span><span
-                                class="<?php echo esc_attr( self::set( 'override-product-title' ) ) ?>"> </span>
-                    </h2>
-                    <span class="<?php echo esc_attr( self::set( 'override-product-options-close' ) ) ?>"> </span>
-                    <div class="vi-ui message warning <?php echo esc_attr( self::set( 'override-product-remove-warning' ) ) ?>"><?php esc_html_e( 'Overridden product and all of its data(including variations, reviews, metadata...) will be deleted. Please make sure you had backed up those kinds of data before continuing!', 'woo-alidropship' ) ?></div>
-                </div>
-				<?php
-				if ( ! self::$settings->get_params( 'override_hide' ) ) {
-					?>
-                    <div class="<?php echo esc_attr( self::set( array(
-						'override-product-options-content-body',
-						'override-product-options-content-body-option'
-					) ) ) ?>">
-						<?php
-						foreach ( $all_options as $option_key => $option_value ) {
-							?>
-                            <div class="<?php echo esc_attr( self::set( array(
-								'override-product-options-content-body-row',
-								"override-product-options-content-body-row-{$option_key}"
-							) ) ) ?>">
-                                <div class="<?php echo esc_attr( self::set( 'override-product-options-option-wrap' ) ) ?>">
-                                    <input type="checkbox"
-                                           value="1" <?php checked( 1, self::$settings->get_params( str_replace( '-', '_', $option_key ) ) ) ?>
-                                           data-order_option="<?php echo esc_attr( $option_key ) ?>"
-                                           id="<?php echo esc_attr( self::set( 'override-product-options-' . $option_key ) ) ?>"
-                                           class="<?php echo esc_attr( self::set( array(
-										       'override-product-options-option',
-										       'override-product-options-' . $option_key
-									       ) ) ) ?>">
-                                    <label for="<?php echo esc_attr( self::set( 'override-product-options-' . $option_key ) ) ?>"><?php echo esc_html( $option_value ) ?></label>
-                                </div>
-                            </div>
-							<?php
-						}
-						?>
-                    </div>
-					<?php
-				}
-				?>
-                <div class="<?php echo esc_attr( self::set( array(
-					'override-product-options-content-body',
-					'override-product-options-content-body-override-old'
-				) ) ) ?>">
-                </div>
-                <div class="<?php echo esc_attr( self::set( 'override-product-options-content-footer' ) ) ?>">
-                    <span class="vi-ui button mini positive <?php echo esc_attr( self::set( array(
-	                    'override-product-options-button-override',
-                    ) ) ) ?>" data-override_product_id="">
-                            <span class="<?php echo esc_attr( self::set( 'override-product-text-override' ) ) ?>"><?php esc_html_e( 'Override', 'woo-alidropship' ) ?></span><span
-                                class="<?php echo esc_attr( self::set( 'override-product-text-map-existing' ) ) ?>"><?php esc_html_e( 'Import & Map', 'woo-alidropship' ) ?></span><span
-                                class="<?php echo esc_attr( self::set( 'override-product-text-reimport' ) ) ?>"><?php esc_html_e( 'Reimport', 'woo-alidropship' ) ?></span>
-                        </span>
-                    <span class="vi-ui button mini <?php echo esc_attr( self::set( array(
-						'override-product-options-button-cancel',
-					) ) ) ?>"><?php esc_html_e( 'Cancel', 'woo-alidropship' ) ?></span>
-                </div>
-            </div>
-            <div class="<?php echo esc_attr( self::set( 'override-product-overlay' ) ) ?>"></div>
-        </div>
-		<?php
+		VI_WOO_ALIDROPSHIP_Admin_Settings::load_template(
+			'admin/import-list/html-override-product-options.php',
+			array(
+				'all_options' => $all_options,
+			)
+		);
 	}
 
 	public function set_price_modal() {
-		?>
-        <div class="<?php echo esc_attr( self::set( array( 'modal-popup-container', 'hidden' ) ) ) ?>">
-            <div class="<?php echo esc_attr( self::set( 'overlay' ) ) ?>"></div>
-            <div class="<?php echo esc_attr( self::set( array(
-				'modal-popup-content',
-				'modal-popup-content-set-price'
-			) ) ) ?>">
-                <div class="<?php echo esc_attr( self::set( 'modal-popup-header' ) ) ?>">
-                    <h2><?php esc_html_e( 'Set price', 'woo-alidropship' ) ?></h2>
-                    <span class="<?php echo esc_attr( self::set( 'modal-popup-close' ) ) ?>"></span>
-                </div>
-                <div class="<?php echo esc_attr( self::set( 'modal-popup-content-body' ) ) ?>">
-                    <div class="<?php echo esc_attr( self::set( 'modal-popup-content-body-row' ) ) ?>">
-                        <div class="<?php echo esc_attr( self::set( 'set-price-action-wrap' ) ) ?>">
-                            <label for="<?php echo esc_attr( self::set( 'set-price-action' ) ) ?>"><?php esc_html_e( 'Action', 'woo-alidropship' ) ?></label>
-                            <select id="<?php echo esc_attr( self::set( 'set-price-action' ) ) ?>"
-                                    class="<?php echo esc_attr( self::set( 'set-price-action' ) ) ?>">
-                                <option value="set_new_value"><?php esc_html_e( 'Set to this value', 'woo-alidropship' ) ?></option>
-                                <option value="increase_by_fixed_value"><?php echo wp_kses_post(sprintf(__( 'Increase by fixed value(%s)', 'woo-alidropship' ), get_woocommerce_currency_symbol( get_option( 'woocommerce_currency' ) ))) //phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment ?></option>
-                                <option value="increase_by_percentage"><?php esc_html_e( 'Increase by percentage(%)', 'woo-alidropship' ) ?></option>
-                            </select>
-                        </div>
-                        <div class="<?php echo esc_attr( self::set( 'set-price-amount-wrap' ) ) ?>">
-                            <label for="<?php echo esc_attr( self::set( 'set-price-amount' ) ) ?>"><?php esc_html_e( 'Amount', 'woo-alidropship' ) ?></label>
-                            <input type="text"
-                                   id="<?php echo esc_attr( self::set( 'set-price-amount' ) ) ?>"
-                                   class="<?php echo esc_attr( self::set( 'set-price-amount' ) ) ?>">
-                        </div>
-                    </div>
-                </div>
-                <div class="<?php echo esc_attr( self::set( 'modal-popup-content-footer' ) ) ?>">
-                        <span class="button button-primary <?php echo esc_attr( self::set( 'set-price-button-set' ) ) ?>">
-                            <?php esc_html_e( 'Set', 'woo-alidropship' ) ?>
-                        </span>
-                    <span class="button <?php echo esc_attr( self::set( 'set-price-button-cancel' ) ) ?>">
-                            <?php esc_html_e( 'Cancel', 'woo-alidropship' ) ?>
-                        </span>
-                </div>
-            </div>
-            <div class="<?php echo esc_attr( self::set( array(
-				'modal-popup-content',
-				'modal-popup-content-remove-attribute'
-			) ) ) ?>">
-                <div class="<?php echo esc_attr( self::set( 'modal-popup-header' ) ) ?>">
-                    <h2><?php esc_html_e( 'Please select default value to fulfill orders after this attribute is removed', 'woo-alidropship' ) ?></h2>
-                    <span class="<?php echo esc_attr( self::set( 'modal-popup-close' ) ) ?>"> </span>
-                </div>
-                <div class="<?php echo esc_attr( self::set( 'modal-popup-content-body' ) ) ?>">
-                    <div class="<?php echo esc_attr( self::set( array(
-						'modal-popup-content-body-row',
-						'modal-popup-select-attribute'
-					) ) ) ?>">
-
-                    </div>
-                </div>
-            </div>
-            <div class="<?php echo esc_attr( self::set( array(
-				'modal-popup-content',
-				'modal-popup-content-set-categories'
-			) ) ) ?>">
-                <div class="<?php echo esc_attr( self::set( 'modal-popup-header' ) ) ?>">
-                    <h2><?php esc_html_e( 'Bulk set product categories', 'woo-alidropship' ) ?></h2>
-                    <span class="<?php echo esc_attr( self::set( 'modal-popup-close' ) ) ?>"> </span>
-                </div>
-                <div class="<?php echo esc_attr( self::set( 'modal-popup-content-body' ) ) ?>">
-                    <div class="<?php echo esc_attr( self::set( array(
-						'modal-popup-content-body-row',
-						'modal-popup-set-categories'
-					) ) ) ?>">
-                        <div class="<?php echo esc_attr( self::set( 'modal-popup-set-categories-select-wrap' ) ) ?>">
-							<?php echo str_replace( array(
-								'vi_wad_product[{ali_product_id}][categories][]',
-								'vi-wad-import-data-categories',
-								'vi-ui dropdown search'
-							), array(
-								esc_attr( 'vi_wad_bulk_set_categories' ),
-								self::set( esc_attr( 'modal-popup-set-categories-select' ) ),
-								'vi-ui dropdown fluid search'
-							), self::$categories_options ); ?>
-                            <span class="vi-ui black button mini <?php echo esc_attr( self::set( 'modal-popup-set-categories-clear' ) ) ?>"><?php esc_html_e( 'Clear selected', 'woo-alidropship' ) ?></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="<?php echo esc_attr( self::set( 'modal-popup-content-footer' ) ) ?>">
-                    <span class="button button-primary <?php echo esc_attr( self::set( 'set-categories-button-add' ) ) ?>"
-                          title="<?php esc_attr_e( 'Add selected and keep existing categories', 'woo-alidropship' ) ?>"><?php esc_html_e( 'Add', 'woo-alidropship' ) ?></span>
-                    <span class="button button-primary <?php echo esc_attr( self::set( 'set-categories-button-set' ) ) ?>"
-                          title="<?php esc_attr_e( 'Remove existing categories and add selected', 'woo-alidropship' ) ?>"><?php esc_html_e( 'Set', 'woo-alidropship' ) ?></span>
-                    <span class="button <?php echo esc_attr( self::set( 'set-categories-button-cancel' ) ) ?>"><?php esc_html_e( 'Cancel', 'woo-alidropship' ) ?></span>
-                </div>
-            </div>
-            <div class="<?php echo esc_attr( self::set( array(
-				'modal-popup-content',
-				'modal-popup-content-set-tags'
-			) ) ) ?>">
-                <div class="<?php echo esc_attr( self::set( 'modal-popup-header' ) ) ?>">
-                    <h2><?php esc_html_e( 'Bulk set product tags', 'woo-alidropship' ) ?></h2>
-                    <span class="<?php echo esc_attr( self::set( 'modal-popup-close' ) ) ?>"></span>
-                </div>
-                <div class="<?php echo esc_attr( self::set( 'modal-popup-content-body' ) ) ?>">
-                    <div class="<?php echo esc_attr( self::set( array(
-						'modal-popup-content-body-row',
-						'modal-popup-set-tags'
-					) ) ) ?>">
-                        <div class="<?php echo esc_attr( self::set( 'modal-popup-set-tags-select-wrap' ) ) ?>">
-                            <select name="<?php echo esc_attr( 'vi_wad_bulk_set_tags' ) ?>"
-                                    class="vi-ui dropdown fluid search <?php echo esc_attr( self::set( 'modal-popup-set-tags-select' ) ) ?>"
-                                    multiple="multiple">
-								<?php echo self::$tags_options; //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped  ?>
-                            </select>
-                            <span class="vi-ui black button mini <?php echo esc_attr( self::set( 'modal-popup-set-tags-clear' ) ) ?>"><?php esc_html_e( 'Clear selected', 'woo-alidropship' ) ?></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="<?php echo esc_attr( self::set( 'modal-popup-content-footer' ) ) ?>">
-                    <span class="button button-primary <?php echo esc_attr( self::set( 'set-tags-button-add' ) ) ?>"
-                          title="<?php esc_attr_e( 'Add selected and keep existing tags', 'woo-alidropship' ) ?>"><?php esc_html_e( 'Add', 'woo-alidropship' ) ?></span>
-                    <span class="button button-primary <?php echo esc_attr( self::set( 'set-tags-button-set' ) ) ?>"
-                          title="<?php esc_attr_e( 'Remove existing tags and add selected', 'woo-alidropship' ) ?>"><?php esc_html_e( 'Set', 'woo-alidropship' ) ?></span>
-                    <span class="button <?php echo esc_attr( self::set( 'set-tags-button-cancel' ) ) ?>"><?php esc_html_e( 'Cancel', 'woo-alidropship' ) ?></span>
-                </div>
-            </div>
-            <div class="<?php echo esc_attr( self::set( array( 'saving-overlay', 'hidden' ) ) ) ?>"></div>
-        </div>
-		<?php
+		VI_WOO_ALIDROPSHIP_Admin_Settings::load_template(
+			'admin/import-list/html-set-price-modal.php',
+			array(
+				'categories_options' => self::$categories_options,
+				'tags_options'       => self::$tags_options,
+			)
+		);
 	}
 
-	/**
-	 * Adds the order processing count to the menu.
-	 */
 	public function menu_product_count() {
 		global $submenu;
 		if ( isset( $submenu['woo-alidropship-import-list'] ) ) {
@@ -699,33 +511,11 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 	}
 
 	public static function get_override_simple_select_html( $variation ) {
-		ob_start();
-		?>
-        <select class="vi-ui fluid dropdown <?php echo esc_attr( self::set( 'override-with' ) ) ?>">
-            <option value="none"><?php esc_html_e( 'Do not replace', 'woo-alidropship' ) ?></option>
-            <option value="<?php echo esc_attr( $variation['skuAttr'] ) ?>"><?php esc_html_e( 'Replace with new product', 'woo-alidropship' ) ?></option>
-        </select>
-		<?php
-		return ob_get_clean();
+		return VI_WOO_ALIDROPSHIP_Admin_Settings::load_template( 'admin/import-list/html-override-simple-select.php', compact( 'variation' ), true );
 	}
 
 	public static function get_override_variable_select_html( $variations, $current = '' ) {
-		ob_start();
-		?>
-        <select class="vi-ui fluid dropdown <?php echo esc_attr( self::set( 'override-with' ) ) ?>">
-            <option value=""><?php esc_html_e( 'Do not replace', 'woo-alidropship' ) ?></option>
-			<?php
-			foreach ( $variations as $variation ) {
-				$attribute = implode( ', ', array_values( $variation['attributes'] ) );
-				$selected  = self::is_attribute_value_equal( $current, $attribute ) ? 'selected' : '';
-				?>
-                <option value="<?php echo esc_attr( $variation['skuAttr'] ) ?>" <?php echo esc_attr( $selected ) ?>><?php echo esc_html( $attribute ) ?></option>
-				<?php
-			}
-			?>
-        </select>
-		<?php
-		return ob_get_clean();
+		return VI_WOO_ALIDROPSHIP_Admin_Settings::load_template( 'admin/import-list/html-override-variable-select.php', compact( 'variations', 'current' ), true );
 	}
 
 	/**
@@ -738,53 +528,7 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 	 * @return false|string
 	 */
 	public static function get_override_simple_html( $woo_product, $woo_product_id, $variations, $found_item, $is_simple ) {
-		ob_start();
-		?>
-        <tr class="<?php echo esc_attr( self::set( 'override-order-container' ) ) ?>"
-            data-replace_item_id="<?php echo esc_attr( $woo_product_id ) ?>">
-            <td class="<?php echo esc_attr( self::set( 'override-from-td' ) ) ?>">
-                <div class="<?php echo esc_attr( self::set( 'override-from' ) ) ?>">
-					<?php
-					if ( $woo_product->get_image_id() ) {
-						$image_src = wp_get_attachment_thumb_url( $woo_product->get_image_id() );
-					} elseif ( $woo_product->get_image_id() ) {
-						$image_src = wp_get_attachment_thumb_url( $woo_product->get_image_id() );
-					} else {
-						$image_src = wc_placeholder_img_src();
-					}
-					if ( $image_src ) {
-						?>
-                        <div class="<?php echo esc_attr( self::set( 'override-from-image' ) ) ?>">
-                            <img src="<?php echo esc_url( $image_src ) ?>" width="30px"
-                                 height="30px">
-                        </div>
-						<?php
-					}
-					?>
-                    <div class="<?php echo esc_attr( self::set( 'override-from-title' ) ) ?>">
-						<?php
-						echo esc_html( $woo_product->get_title() );
-						?>
-                    </div>
-                </div>
-            </td>
-            <td class="<?php echo esc_attr( self::set( 'override-unfulfilled-items-count' ) ) ?>">
-				<?php
-				echo wp_kses( $found_item, VI_WOO_ALIDROPSHIP_DATA::allow_html() );
-				?>
-            </td>
-            <td class="<?php echo esc_attr( self::set( 'override-with-attributes' ) ) ?>">
-				<?php
-				if ( $is_simple ) {
-					echo wp_kses(self::get_override_simple_select_html( $variations[0] ),VI_WOO_ALIDROPSHIP_DATA::allow_html());
-				} else {
-					echo wp_kses(self::get_override_variable_select_html( $variations ),VI_WOO_ALIDROPSHIP_DATA::allow_html());
-				}
-				?>
-            </td>
-        </tr>
-		<?php
-		return ob_get_clean();
+		return VI_WOO_ALIDROPSHIP_Admin_Settings::load_template( 'admin/import-list/html-override-simple.php', compact( 'woo_product', 'woo_product_id', 'variations', 'found_item', 'is_simple' ), true );
 	}
 
 	/**
@@ -801,52 +545,11 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 		$woo_product_child_obj = wc_get_product( $woo_product_child );
 		if ( $woo_product_child_obj ) {
 			$current = implode( ', ', $woo_product_child_obj->get_attributes() );
-			ob_start();
-			?>
-            <tr class="<?php echo esc_attr( self::set( 'override-order-container' ) ) ?>"
-                data-replace_item_id="<?php echo esc_attr( $woo_product_child ) ?>">
-                <td class="<?php echo esc_attr( self::set( 'override-from-td' ) ) ?>">
-                    <div class="<?php echo esc_attr( self::set( 'override-from' ) ) ?>">
-						<?php
-						if ( $woo_product_child_obj ) {
-							if ( $woo_product_child_obj->get_image_id() ) {
-								$image_src = wp_get_attachment_thumb_url( $woo_product_child_obj->get_image_id() );
-							} elseif ( $woo_product->get_image_id() ) {
-								$image_src = wp_get_attachment_thumb_url( $woo_product->get_image_id() );
-							} else {
-								$image_src = wc_placeholder_img_src();
-							}
-							if ( $image_src ) {
-								?>
-                                <div class="<?php echo esc_attr( self::set( 'override-from-image' ) ) ?>">
-                                    <img src="<?php echo esc_url( $image_src ) ?>" width="30px"
-                                         height="30px">
-                                </div>
-								<?php
-							}
-
-						}
-						?>
-                        <div class="<?php echo esc_attr( self::set( 'override-from-title' ) ) ?>">
-							<?php
-							echo esc_html( $current );
-							?>
-                        </div>
-                    </div>
-                </td>
-                <td><?php echo esc_html( $item_count ); ?></td>
-                <td class="<?php echo esc_attr( self::set( 'override-with-attributes' ) ) ?>">
-					<?php
-					if ( $is_simple ) {
-						echo self::get_override_simple_select_html( $variations[0] );//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					} else {
-						echo self::get_override_variable_select_html( $variations, $current );//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					}
-					?>
-                </td>
-            </tr>
-			<?php
-			$html = ob_get_clean();
+			$html    = VI_WOO_ALIDROPSHIP_Admin_Settings::load_template(
+				'admin/import-list/html-override-variation.php',
+				compact( 'woo_product', 'woo_product_child', 'woo_product_child_obj', 'variations', 'item_count', 'is_simple', 'current' ),
+				true
+			);
 		}
 
 		return $html;
@@ -1207,9 +910,6 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 									$variation = new WC_Product_Variation( $variation_id );
 									if ( $variation ) {
 										$product_data['variations'][ $variations_key ]['variation_id'] = $variation_id;
-//											if ( 1 != $override_options['override_images'] && ! $variation->get_image_id() ) {
-//												$product_data['variations'][ $variations_key ]['image'] = '';
-//											}
 										$product_variation = $variations[ $variations_key ];
 										$stock_quantity    = isset( $product_variation['stock'] ) ? absint( $product_variation['stock'] ) : 0;
 										$v_attributes      = array();
@@ -1275,6 +975,7 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 				if ( $override_product_id ) {
 					Ali_Product_Table::wp_delete_post( $override_product_id );
 				}
+                ALD_Post::cleanup_imported_draft_payload( $product_draft_id );
 
 				wp_send_json( array(
 					'status'      => 'success',
@@ -1324,13 +1025,16 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 				$attribute_name = isset( $attr['name'] ) ? $attr['name'] : VI_WOO_ALIDROPSHIP_DATA::get_attribute_name_by_slug( $attr['slug'] );
 				$attribute_id   = wc_attribute_taxonomy_id_by_name( $attribute_name );
 				if ( ! $attribute_id ) {
-					$attribute_id = wc_create_attribute( array(
-						'name'         => $attribute_name,
-						'slug'         => $attr['slug'],
-						'type'         => 'select',
-						'order_by'     => 'menu_order',
-						'has_archives' => false,
-					) );
+					$attribute_id = VIALD_CLASS_Helper_Functions::resolve_created_attribute_id(
+						wc_create_attribute( array(
+							'name'         => $attribute_name,
+							'slug'         => $attr['slug'],
+							'type'         => 'select',
+							'order_by'     => 'menu_order',
+							'has_archives' => false,
+						) ),
+						$attr['slug']
+					);
 				}
 				if ( $attribute_id && ! is_wp_error( $attribute_id ) ) {
 					$attribute_obj     = wc_get_attribute( $attribute_id );
@@ -2018,6 +1722,10 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 			}
 		}
 
+		if ( ! empty( $parent_id ) && ! is_wp_error( $product_id ) ) {
+            ALD_Post::cleanup_imported_draft_payload( $parent_id );
+		}
+
 		return $product_id;
 	}
 
@@ -2372,11 +2080,9 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
                 <i class="search icon"> </i>
             </div>
         </div>
-
 		<?php
 		self::import_list_html();
 		self::search_product_modal();
-
 	}
 
 
@@ -2423,7 +2129,6 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 			} else if ( $keyword ) {
 				$args['s'] = $keyword;
 			}
-			//			$the_query    = new WP_Query( $args );
 			$the_query = VI_WOO_ALIDROPSHIP_DATA::is_ald_table() ? new Ali_Product_Query( $args ) : new WP_Query( $args );
 
 			$count        = $the_query->found_posts;
@@ -2611,28 +2316,6 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
                 <option value="hidden" <?php selected( $catalog_visibility, 'hidden' ) ?>><?php esc_html_e( 'Hidden', 'woo-alidropship' ) ?></option>
 				<?php
 				$catalog_visibility_options = ob_get_clean();
-				/*
-				$categories                 = get_terms(
-					array(
-						'taxonomy'   => 'product_cat',
-						'orderby'    => 'name',
-						'order'      => 'ASC',
-						'hide_empty' => false
-					)
-				);
-				if ( is_array( $categories ) && count( $categories ) ) {
-					ob_start();
-					foreach ( $categories as $category ) {
-						?>
-                        <option value="<?php echo esc_attr( $category->term_id ) ?>"
-							<?php if ( in_array( $category->term_id, $product_categories ) ) {
-								echo esc_attr( 'selected' );
-							} ?>><?php echo esc_html( $category->name ); ?></option>
-						<?php
-					}
-					self::$categories_options = ob_get_clean();
-				}
-				*/
 				self::$categories_options = self::dropdown_categories( '{ali_product_id}');
 				$tags                     = get_terms(
 					array(
@@ -2680,7 +2363,6 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 					$title       = $product->post_title;
 					$description = $product->post_content;
 					$sku         = Ali_Product_Table::get_post_meta( $product_id, '_vi_wad_sku', true );
-//					$attributes  = get_post_meta( $product_id, '_vi_wad_attributes', true );
 					$attributes = self::get_product_attributes( $product_id );
 					$store_info = Ali_Product_Table::get_post_meta( $product_id, '_vi_wad_store_info', true );
 					$parent     = array();
@@ -2746,490 +2428,89 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 					$ship_to       = $ship_to == 'UK' ? 'GB' : $ship_to;
 					$ship_to       = $countries[ $ship_to ] ?? $ship_to;
 
-					ob_start();
-					?>
-                    <div class="<?php echo esc_attr( implode( ' ', $accordion_class ) ) ?>"
-                         id="<?php echo esc_attr( self::set( 'product-item-id-' . $product_id ) ) ?>">
-                        <div class="title active">
-                            <input type="checkbox"
-                                   class="<?php echo esc_attr( self::set( 'accordion-bulk-item-check' ) ); ?>">
-                            <i class="dropdown icon <?php echo esc_attr( self::set( 'accordion-title-icon' ) ); ?>"></i>
-                            <div class="<?php echo esc_attr( self::set( 'accordion-product-image-title-container' ) ) ?>">
-                                <div class="<?php echo esc_attr( self::set( 'accordion-product-image-title' ) ) ?>">
-                                    <img src="<?php echo esc_url( $image ? $image : wc_placeholder_img_src() ) ?>"
-                                         class="<?php echo esc_attr( self::set( 'accordion-product-image' ) ) ?>">
-                                    <div class="<?php echo esc_attr( self::set( 'accordion-product-title-container' ) ) ?>">
-                                        <div class="<?php echo esc_attr( self::set( 'accordion-product-title' ) ) ?>"
-                                             title="<?php echo esc_attr( $title ) ?>"><?php echo esc_html( $title ) ?></div>
-										<?php
-										if ( ! empty( $store_info['name'] ) ) {
-											$store_name = $store_info['name'];
-											if ( ! empty( $store_info['url'] ) ) {
-												$store_name = '<a class="' . esc_attr( self::set( 'accordion-store-url' ) ) . '" href="' . esc_url( $store_info['url'] ) . '" target="_blank">' . $store_name . '</a>';
-											}
-											?>
-                                            <div>
-												<?php
-												esc_html_e( 'Store: ', 'woo-alidropship' );
-												echo wp_kses( $store_name,VI_WOO_ALIDROPSHIP_DATA::allow_html() );
-												?>
-                                            </div>
-											<?php
-										}
-										?>
-                                        <div class="<?php echo esc_attr( self::set( 'accordion-product-date' ) ) ?>"><?php esc_html_e( 'Date: ', 'woo-alidropship' ) ?>
-                                            <span><?php echo esc_html( $product->post_date ) ?></span></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="content active">
-							<?php
-							if ( $ship_to ) {
-								printf( '<div class="vi-ui warning message">%s <b>%s</b></div>',
-									esc_html__( 'Price of the product applicable to the', 'woo-alidropship' ), esc_html( $ship_to ) );
-							}
-
-							if ( $override_product ) {
-								?>
-                                <div class="vi-ui message <?php echo esc_attr( self::set( 'override-product-message' ) ) ?>"><?php esc_html_e( 'This product will override: ', 'woo-alidropship' ) ?>
-                                    <strong class="<?php echo esc_attr( self::set( 'override-product-product-title' ) ) ?>"><?php echo esc_html( $override_product->post_title ) ?></strong>
-                                </div>
-								<?php
-							}
-							?>
-                            <div class="<?php echo esc_attr( self::set( 'message' ) ) ?>"></div>
-							<?php
-							if ( $price_alert ) {
-								?>
-                                <div class="vi-ui warning message">
-									<?php esc_html_e( 'First-purchase discount may apply to this product, please check its price carefully or import with consideration.', 'woo-alidropship' ); ?>
-                                </div>
-								<?php
-							}
-							do_action( 'vi_wad_import_list_product_message', $product );
-							?>
-                            <form class="vi-ui form <?php echo esc_attr( self::set( 'product-container' ) ) ?>"
-                                  method="post">
-                                <div class="vi-ui attached tabular menu">
-                                    <div class="item active" data-tab="<?php echo esc_attr( 'product-' . $key ) ?>">
-										<?php esc_html_e( 'Product', 'woo-alidropship' ) ?>
-                                    </div>
-                                    <div class="item <?php echo esc_attr( self::set( 'description-tab-menu' ) ) ?>"
-                                         data-tab="<?php echo esc_attr( 'description-' . $key ) ?>">
-										<?php esc_html_e( 'Description', 'woo-alidropship' ) ?>
-                                    </div>
-									<?php
-									if ( $is_variable ) {
-										$tab_class = array( 'variations-tab-menu' );
-										if ( ! self::load_variations_ajax( $variations ) ) {
-											$tab_class[] = 'lazy-load';
-										}
-										?>
-                                        <div class="item <?php echo esc_attr( self::set( 'attributes-tab-menu' ) ) ?>"
-                                             data-tab="<?php echo esc_attr( 'attributes-' . $key ) ?>">
-											<?php esc_html_e( 'Attributes', 'woo-alidropship' ) ?>
-                                        </div>
-                                        <div class="item <?php echo esc_attr( self::set( $tab_class ) ) ?>"
-                                             data-tab="<?php echo esc_attr( 'variations-' . $key ) ?>">
-											<?php echo wp_kses_post(sprintf( __( 'Variations(%s)', 'woo-alidropship' ), '<span class="' . self::set( 'selected-variation-count' ) . '">' . esc_html( count( $variations ) ) . '</span>')) //phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment ?>
-                                        </div>
-										<?php
-									}
-									if ( count( $gallery ) ) {
-										$gallery_count = $default_select_image ? count( $gallery ) : 0;
-										?>
-                                        <div class="item <?php echo esc_attr( self::set( array(
-											'lazy-load',
-											'gallery-tab-menu'
-										) ) ) ?>"
-                                             data-tab="<?php echo esc_attr( 'gallery-' . $key ) ?>">
-											<?php echo wp_kses_post(sprintf( __( 'Gallery(%s)', 'woo-alidropship' ), '<span class="' . self::set( 'selected-gallery-count' ) . '">' . esc_html( $gallery_count ) . '</span>')) //phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment ?>
-                                        </div>
-										<?php
-									}
-									?>
-                                </div>
-                                <div class="vi-ui bottom attached tab segment active <?php echo esc_attr( self::set( 'product-tab' ) ) ?>"
-                                     data-tab="<?php echo esc_attr( 'product-' . $key ) ?>">
-                                    <div class="field">
-                                        <div class="fields">
-                                            <div class="three wide field">
-                                                <div class="<?php echo esc_attr( self::set( 'product-image' ) ) ?> <?php if ( $default_select_image )
-													echo esc_attr( self::set( 'selected-item' ) ) ?> ">
-                                                    <span class="<?php echo esc_attr( self::set( 'selected-item-icon-check' ) ) ?>"></span>
-													<?php
-													if ( $image ) {
-														?>
-                                                        <img style="width: 100%"
-                                                             src="<?php echo esc_url( $image ) ?>"
-                                                             class="<?php echo esc_attr( self::set( 'import-data-image' ) ) ?>">
-                                                        <input type="hidden"
-                                                               name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][image]' ) ?>"
-                                                               value="<?php echo esc_attr( $default_select_image ? $image : '' ) ?>">
-														<?php
-													} else {
-														?>
-                                                        <img style="width: 100%" src="<?php echo esc_url( wc_placeholder_img_src() ) ?>" class="<?php echo esc_attr( self::set( 'import-data-image' ) ) ?>">
-                                                        <input type="hidden" name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][image]' ) ?>" value="">
-														<?php
-													}
-													?>
-
-                                                </div>
-                                            </div>
-                                            <div class="thirteen wide field">
-                                                <div class="field">
-                                                    <label><?php esc_html_e( 'Product title', 'woo-alidropship' ) ?></label>
-                                                    <input type="text" value="<?php echo esc_attr( $title ) ?>"
-                                                           name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][title]' ) ?>"
-                                                           class="<?php echo esc_attr( self::set( 'import-data-title' ) ) ?>">
-                                                </div>
-                                                <div class="field <?php echo esc_attr( self::set( 'import-data-sku-status-visibility' ) ) ?>">
-                                                    <div class="equal width fields">
-                                                        <div class="field">
-                                                            <label><?php esc_html_e( 'Sku', 'woo-alidropship' ) ?></label>
-                                                            <input type="text" value="<?php echo esc_attr( $sku ) ?>"
-                                                                   name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][sku]' ) ?>"
-                                                                   class="<?php echo esc_attr( self::set( 'import-data-sku' ) ) ?>">
-                                                        </div>
-                                                        <div class="field">
-                                                            <label><?php esc_html_e( 'Product status', 'woo-alidropship' ) ?></label>
-                                                            <select
-                                                                    name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][status]' ) ?>"
-                                                                    class="<?php echo esc_attr( self::set( 'import-data-status' ) ) ?> vi-ui fluid dropdown">
-																<?php echo wp_kses( $product_status_options ,VI_WOO_ALIDROPSHIP_DATA::allow_html())  ?>
-                                                            </select>
-
-                                                        </div>
-                                                        <div class="field">
-                                                            <label><?php esc_html_e( 'Catalog visibility', 'woo-alidropship' ) ?></label>
-                                                            <select
-                                                                    name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][catalog_visibility]' ) ?>"
-                                                                    class="<?php echo esc_attr( self::set( 'import-data-catalog-visibility' ) ) ?> vi-ui fluid dropdown">
-																<?php echo wp_kses( $catalog_visibility_options, VI_WOO_ALIDROPSHIP_DATA::allow_html() )  ?>
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                </div>
-												<?php
-												if ( ! $is_variable ) {
-													self::simple_product_price_field_html( $key, $manage_stock, $variations, $use_different_currency, $currency, $product_id, $woocommerce_currency_symbol, $decimals );
-												}
-												?>
-                                                <div class="field">
-                                                    <div class="equal width fields">
-                                                        <div class="field">
-                                                            <label><?php esc_html_e( 'Categories', 'woo-alidropship' ) ?></label>
-															<?php echo wp_kses(str_replace('{ali_product_id}',$product_id,self::$categories_options),self::$settings::allow_html()) ;  ?>
-                                                        </div>
-                                                        <div class="field">
-                                                            <label><?php esc_html_e( 'Tags', 'woo-alidropship' ) ?></label>
-                                                            <select name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][tags][]' ) ?>"
-                                                                    class="vi-ui dropdown search  <?php echo esc_attr( self::set( 'import-data-tags' ) ) ?>"
-                                                                    multiple="multiple">
-																<?php echo wp_kses(self::$tags_options,self::$settings::allow_html());  ?>
-                                                            </select>
-                                                        </div>
-                                                        <div class="field">
-                                                            <label><?php esc_html_e( 'Shipping class', 'woo-alidropship' ) ?></label>
-                                                            <select name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][shipping_class]' ) ?>"
-                                                                    class="vi-ui dropdown search <?php echo esc_attr( self::set( 'import-data-shipping-class' ) ) ?>">
-                                                                <option value=""><?php esc_html_e( 'No shipping class', 'woo-alidropship' ) ?></option>
-																<?php echo wp_kses(self::$shipping_class_options,self::$settings::allow_html());  ?>
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                </div>
-												<?php
-												if ( ! $override_product ) {
-													?>
-                                                    <div class="field">
-                                                        <div class="equal width fields">
-                                                            <div class="field">
-                                                                <label><?php esc_html_e( 'Link existing Woo product', 'woo-alidropship' ) ?></label>
-                                                                <select name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][override_woo_id]' ) ?>"
-                                                                        class="search-product <?php echo esc_attr( self::set( 'override-woo-id' ) ) ?>">
-                                                                </select>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-													<?php
-												}
-												?>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="vi-ui bottom attached tab segment <?php echo esc_attr( self::set( 'description-tab' ) ) ?>"
-                                     data-tab="<?php echo esc_attr( 'description-' . $key ) ?>">
-									<?php
-									wp_editor( $description, self::set( 'product-description-' ) . $product_id, array(
-										'default_editor' => 'html',
-										'media_buttons'  => false,
-										'editor_class'   => esc_attr( self::set( 'import-data-description' ) ),
-										'textarea_name'  => esc_attr( 'vi_wad_product[' . $product_id . '][description]' ),
-									) );
-									?>
-                                </div>
-								<?php
-								if ( $is_variable ) {
-									$variations_tab_class = array( 'variations-tab' );
-									$variations_html      = '';
-									if ( ! self::load_variations_ajax( $variations ) ) {
-										$variations_tab_class[] = 'variations-tab-loaded';
-										$variations_tab_class[] = 'lazy-load-tab-data';
-										ob_start();
-										self::variation_html( $key, $parent, $attributes, $manage_stock, $variations, $use_different_currency, $currency, $product_id, $woocommerce_currency_symbol, $decimals );
-										$variations_html = ob_get_clean();
-									}
-									?>
-                                    <div class="vi-ui bottom attached tab segment <?php echo esc_attr( self::set( 'attributes-tab' ) ) ?>"
-                                         data-tab="<?php echo esc_attr( 'attributes-' . $key ) ?>"
-                                         data-product_id="<?php echo esc_attr( $product_id ) ?>">
-                                        <table class="vi-ui celled table">
-                                            <thead>
-                                            <tr>
-                                                <th class="<?php echo esc_attr( self::set( 'attributes-attribute-col-position' ) ) ?>"><?php esc_html_e( 'Position', 'woo-alidropship' ) ?></th>
-                                                <th class="<?php echo esc_attr( self::set( 'attributes-attribute-col-name' ) ) ?>"><?php esc_html_e( 'Name', 'woo-alidropship' ) ?></th>
-                                                <th class="<?php echo esc_attr( self::set( 'attributes-attribute-col-slug' ) ) ?>"><?php esc_html_e( 'Slug', 'woo-alidropship' ) ?></th>
-                                                <th class="<?php echo esc_attr( self::set( 'attributes-attribute-col-values' ) ) ?>"><?php esc_html_e( 'Values', 'woo-alidropship' ) ?></th>
-                                                <th class="<?php echo esc_attr( self::set( 'attributes-attribute-col-action' ) ) ?>"><?php esc_html_e( 'Action', 'woo-alidropship' ) ?></th>
-                                            </tr>
-                                            </thead>
-                                            <tbody class="ui sortable">
-											<?php
-											$position = 1;
-											foreach ( $attributes as $attributes_key => $attribute ) {
-												$attribute_name = isset( $attribute['name'] ) ? $attribute['name'] : VI_WOO_ALIDROPSHIP_DATA::get_attribute_name_by_slug( $attribute['slug'] );
-												?>
-                                                <tr class="<?php echo esc_attr( self::set( 'attributes-attribute-row' ) ) ?>">
-                                                    <td><?php echo esc_html( $position ) ?></td>
-                                                    <td><input type="text"
-                                                               class="<?php echo esc_attr( self::set( 'attributes-attribute-name' ) ) ?>"
-                                                               value="<?php echo esc_attr( $attribute_name ) ?>"
-                                                               data-attribute_name="<?php echo esc_attr( $attribute_name ) ?>"
-                                                               name="<?php echo esc_attr( "vi_wad_product[{$product_id}][attributes][{$attributes_key}][name]" ) ?>">
-                                                    </td>
-                                                    <td>
-                                                        <span class="<?php echo esc_attr( self::set( 'attributes-attribute-slug' ) ) ?>"
-                                                              data-attribute_slug="<?php echo esc_attr( $attribute['slug'] ) ?>"><?php echo esc_html( $attribute['slug'] ) ?></span>
-                                                    </td>
-                                                    <td>
-                                                        <div class="<?php echo esc_attr( self::set( 'attributes-attribute-values' ) ) ?>">
-															<?php
-															foreach ( $attribute['values'] as $values_k => $values_v ) {
-																?>
-                                                                <input type="text"
-                                                                       class="<?php echo esc_attr( self::set( 'attributes-attribute-value' ) ) ?>"
-                                                                       value="<?php echo esc_attr( $values_v ) ?>"
-                                                                       data-attribute_value="<?php echo esc_attr( $values_v ) ?>"
-                                                                       name="<?php echo esc_attr( "vi_wad_product[{$product_id}][attributes][{$attributes_key}][values][{$values_k}]" ) ?>">
-																<?php
-															}
-															?>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-
-                                                        <span class="vi-ui button mini green icon <?php echo esc_attr( self::set( array( 'attributes-button-save', ) ) ) ?>"
-                                                              title="<?php esc_attr_e( 'Save', 'woo-alidropship' ) ?>">
-                                                                <i class="icon save"> </i>
-                                                        </span>
-
-                                                        <span class="vi-ui button mini negative icon <?php echo esc_attr( self::set( 'attributes-attribute-remove' ) ) ?>"
-                                                              title="<?php esc_attr_e( 'Remove this attribute', 'woo-alidropship' ) ?>">
-                                                            <i class="icon trash"> </i>
-                                                        </span>
-
-                                                    </td>
-                                                </tr>
-												<?php
-												$position ++;
-											}
-											?>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div class="vi-ui bottom attached tab segment <?php echo esc_attr( self::set( $variations_tab_class ) ) ?>"
-                                         data-tab="<?php echo esc_attr( 'variations-' . $key ) ?>"
-                                         data-product_id="<?php echo esc_attr( $product_id ) ?>">
-										<?php
-										if ( count( $variations ) ) {
-											?>
-                                            <div class="vi-ui positive message">
-                                                <div class="header">
-                                                    <p><?php esc_html_e( 'You can edit product attributes on Attributes tab', 'woo-alidropship' ) ?></p>
-                                                </div>
-                                            </div>
-                                            <table class="form-table <?php echo esc_attr( self::set( array(
-												'variations-table',
-												'table-fix-head',
-												'variation-table-attributes-count-' . count( $attributes )
-											) ) ) ?>"><?php echo wp_kses( $variations_html ,VI_WOO_ALIDROPSHIP_DATA::allow_html());  ?></table>
-											<?php
-										}
-										?>
-                                    </div>
-									<?php
-								}
-								$gallery = array_merge( $gallery, $desc_images );
-								if ( count( $gallery ) ) {
-									?>
-                                    <div class="vi-ui bottom attached tab segment <?php echo esc_attr( self::set( array(
-										'product-gallery',
-										'lazy-load-tab-data'
-									) ) ) ?>"
-                                         data-tab="<?php echo esc_attr( 'gallery-' . $key ) ?>">
-                                        <div class="segment ui-sortable">
-											<?php
-											if ( $default_select_image ) {
-												foreach ( $gallery as $gallery_k => $gallery_v ) {
-													if ( ! in_array( $gallery_v, $desc_images ) ) {
-														$item_class = array(
-															'product-gallery-item',
-															'selected-item'
-														);
-														if ( $gallery_k === 0 ) {
-															$item_class[] = 'is-product-image';
-														}
-														?>
-                                                        <div class="<?php echo esc_attr( self::set( $item_class ) ) ?>">
-                                                            <span class="<?php echo esc_attr( self::set( 'selected-item-icon-check' ) ) ?>"> </span>
-                                                            <i class="<?php echo esc_attr( self::set( 'set-product-image' ) ) ?> star icon"> </i>
-                                                            <i class="<?php echo esc_attr( self::set( 'set-variation-image' ) ) ?> hand outline up icon"
-                                                               title="<?php esc_attr_e( 'Set image for selected variation(s)', 'woo-alidropship' ) ?>"> </i>
-                                                            <img src="<?php echo esc_url( VI_WOO_ALIDROPSHIP_IMAGES . 'loading.gif' ) ?>"
-                                                                 data-image_src="<?php echo esc_url( $gallery_v ) ?>"
-                                                                 class="<?php echo esc_attr( self::set( 'product-gallery-image' ) ) ?>">
-                                                            <input type="hidden"
-                                                                   name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][gallery][]' ) ?>"
-                                                                   value="<?php echo esc_attr( $gallery_v ) ?>">
-                                                        </div>
-														<?php
-													} else {
-														?>
-                                                        <div class="<?php echo esc_attr( self::set( 'product-gallery-item' ) ) ?>">
-                                                            <span class="<?php echo esc_attr( self::set( 'selected-item-icon-check' ) ) ?>"> </span>
-                                                            <i class="<?php echo esc_attr( self::set( 'set-product-image' ) ) ?> star icon"> </i>
-                                                            <i class="<?php echo esc_attr( self::set( 'set-variation-image' ) ) ?> hand outline up icon"
-                                                               title="<?php esc_attr_e( 'Set image for selected variation(s)', 'woo-alidropship' ) ?>"> </i>
-                                                            <img src="<?php echo esc_url( VI_WOO_ALIDROPSHIP_IMAGES . 'loading.gif' ) ?>"
-                                                                 data-image_src="<?php echo esc_url( $gallery_v ) ?>"
-                                                                 class="<?php echo esc_attr( self::set( 'product-gallery-image' ) ) ?>">
-                                                            <input type="hidden"
-                                                                   name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][gallery][]' ) ?>"
-                                                                   value="">
-                                                        </div>
-														<?php
-													}
-												}
-											} else {
-												foreach ( $gallery as $gallery_k => $gallery_v ) {
-													?>
-                                                    <div class="<?php echo esc_attr( self::set( 'product-gallery-item' ) ) ?>">
-                                                        <span class="<?php echo esc_attr( self::set( 'selected-item-icon-check' ) ) ?>"> </span>
-                                                        <i class="<?php echo esc_attr( self::set( 'set-product-image' ) ) ?> star icon"> </i>
-                                                        <i class="<?php echo esc_attr( self::set( 'set-variation-image' ) ) ?> hand outline up icon"
-                                                           title="<?php esc_attr_e( 'Set image for selected variation(s)', 'woo-alidropship' ) ?>"> </i>
-                                                        <img src="<?php echo esc_url( VI_WOO_ALIDROPSHIP_IMAGES . 'loading.gif' ) ?>"
-                                                             data-image_src="<?php echo esc_url( $gallery_v ) ?>"
-                                                             class="<?php echo esc_attr( self::set( 'product-gallery-image' ) ) ?>">
-                                                        <input type="hidden"
-                                                               name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][gallery][]' ) ?>"
-                                                               value="">
-                                                    </div>
-													<?php
-												}
-											}
-											?>
-                                        </div>
-                                    </div>
-									<?php
-								}
-								?>
-                            </form>
-                        </div>
-                        <div class="<?php echo esc_attr( self::set( array(
-							'product-overlay',
-							'hidden'
-						) ) ) ?>">
-                        </div>
-                        <div class="<?php echo esc_attr( self::set( 'button-view-and-edit' ) ) ?>">
-                            <a href="<?php echo esc_url( "https://www.aliexpress.com/item/{$sku}.html" ); ?>"
-                               target="_blank" class="vi-ui button mini" rel="nofollow"
-                               title="<?php esc_attr_e( 'View this product on AliExpress.com', 'woo-alidropship' ) ?>">
-								<?php esc_html_e( 'View on AliExpress', 'woo-alidropship' ) ?></a>
-                            <span class="vi-ui button mini negative <?php echo esc_attr( self::set( 'button-remove' ) ) ?>"
-                                  data-product_id="<?php echo esc_attr( $product_id ) ?>"
-                                  title="<?php esc_attr_e( 'Remove this product from import list', 'woo-alidropship' ) ?>"><?php esc_html_e( 'Remove', 'woo-alidropship' ) ?></span>
-							<?php
-							if ( $override_product ) {
-								?>
-                                <span class="vi-ui button mini positive <?php echo esc_attr( self::set( 'button-override' ) ) ?>"
-                                      data-product_id="<?php echo esc_attr( $product_id ) ?>"
-                                      data-override_product_id="<?php echo esc_attr( $override_product_id ) ?>"><?php esc_html_e( 'Import & Override', 'woo-alidropship' ) ?></span>
-								<?php
-							} else {
-								?>
-                                <span class="vi-ui button mini positive <?php echo esc_attr( self::set( 'button-import' ) ) ?>"
-                                      data-product_id="<?php echo esc_attr( $product_id ) ?>"
-                                      title="<?php esc_attr_e( 'Import this product to your WooCommerce store', 'woo-alidropship' ) ?>"><?php esc_html_e( 'Import Now', 'woo-alidropship' ) ?></span>
-                                <span class="vi-ui button mini positive <?php echo esc_attr( self::set( array(
-									'button-override',
-									'button-map-existing',
-									'hidden',
-								) ) ) ?>"
-                                      title="<?php esc_attr_e( 'Import this product to your WooCommerce store', 'woo-alidropship' ) ?>"
-                                      data-product_id="<?php echo esc_attr( $product_id ) ?>"
-                                      data-override_product_id="<?php echo esc_attr( $override_product_id ) ?>"><?php esc_html_e( 'Import & Map', 'woo-alidropship' ) ?></span>
-								<?php
-							}
-							?>
-                        </div>
-                    </div>
-					<?php
-					$page_content .= ob_get_clean();
+					$categories_options = str_replace( '{ali_product_id}', $product_id, self::$categories_options );
+					$variations_tab_menu_class = array( 'variations-tab-menu' );
+					$variations_tab_class      = array( 'variations-tab' );
+					$variations_html           = '';
+					if ( $is_variable ) {
+						if ( ! self::load_variations_ajax( $variations ) ) {
+							$variations_tab_class[] = 'variations-tab-loaded';
+							$variations_tab_class[] = 'lazy-load-tab-data';
+							$variations_html        = VI_WOO_ALIDROPSHIP_Admin_Settings::load_template(
+								'admin/import-list/html-variation-table.php',
+								array(
+									'key'                         => $key,
+									'parent'                      => $parent,
+									'attributes'                  => $attributes,
+									'manage_stock'                => $manage_stock,
+									'variations'                  => $variations,
+									'use_different_currency'      => $use_different_currency,
+									'currency'                    => $currency,
+									'product_id'                  => $product_id,
+									'woocommerce_currency_symbol' => $woocommerce_currency_symbol,
+									'decimals'                    => $decimals,
+									'lazy_load'                   => true,
+									'coutry'                      => '',
+									'company'                     => '',
+								),
+								true
+							);
+						} else {
+							$variations_tab_menu_class[] = 'lazy-load';
+						}
+					}
+					$page_content .= VI_WOO_ALIDROPSHIP_Admin_Settings::load_template(
+						'admin/import-list/html-import-list-item.php',
+						array(
+							'accordion_class'             => $accordion_class,
+							'product_id'                  => $product_id,
+							'key'                         => $key,
+							'image'                       => $image,
+							'title'                       => $title,
+							'sku'                         => $sku,
+							'description'                 => $description,
+							'store_info'                  => $store_info,
+							'product'                     => $product,
+							'ship_to'                     => $ship_to,
+							'override_product'            => $override_product,
+							'override_product_id'         => $override_product_id,
+							'price_alert'                 => $price_alert,
+							'is_variable'                 => $is_variable,
+							'variations'                  => $variations,
+							'parent'                      => $parent,
+							'attributes'                  => $attributes,
+							'manage_stock'                => $manage_stock,
+							'use_different_currency'      => $use_different_currency,
+							'currency'                    => $currency,
+							'woocommerce_currency_symbol' => $woocommerce_currency_symbol,
+							'decimals'                    => $decimals,
+							'default_select_image'        => $default_select_image,
+							'product_status_options'      => $product_status_options,
+							'catalog_visibility_options'  => $catalog_visibility_options,
+							'categories_options'          => $categories_options,
+							'tags_options'                => self::$tags_options,
+							'shipping_class_options'      => self::$shipping_class_options,
+							'gallery'                     => $gallery,
+							'desc_images'                 => $desc_images,
+							'variations_tab_menu_class'   => $variations_tab_menu_class,
+							'variations_tab_class'        => $variations_tab_class,
+							'variations_html'             => $variations_html,
+						),
+						true
+					);
 					$key ++;
 				}
 
 			} else {
-				ob_start();
-				?>
-                <form method="get">
-                    <input type="hidden" name="page" value="woo-alidropship-import-list">
-                    <div class="ald-wp-editor-placeholder">
-						<?php
-						wp_editor( '', 'ald-placeholder', array(
-							'default_editor' => 'html',
-							'media_buttons'  => false,
-							'tinymce'        => true,
-							'quicktags'      => true,
-							'editor_class'   => '',
-							'textarea_name'  => '',
-						) ); ?>
-                    </div>
-					<?php
-					if ( $paged == 1 && ! $vi_wad_search_id && ! $keyword ) {
-						?>
-                        <p class="<?php echo esc_attr( self::set( 'download-chrome-extension' ) ) ?>">
-                            <?php printf( esc_html__( 'To import AliExpress products, you have to install and activate %s', 'woo-alidropship' ), //phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
-                                '<a href="https://downloads.villatheme.com/?download=alidropship-extension" target="_blank">WooCommerce AliExpress Dropshipping Extension</a>' ) ?></p>
-                        <p>
-							<?php VI_WOO_ALIDROPSHIP_DATA::chrome_extension_buttons(); ?>
-                            <a target="_blank" href="https://www.aliexpress.com/"
-                               class="vi-ui positive button labeled icon <?php echo esc_attr( self::set( array( 'import-aliexpress-products', 'hidden' ) ) ) ?>">
-                                <i class="external icon"> </i>
-								<?php esc_html_e( 'Import AliExpress Products', 'woo-alidropship' ) ?>
-                            </a>
-                        </p>
-						<?php
-					}
-					?>
-                </form>
-				<?php
-				$pagination_html = ob_get_clean();
+				$pagination_html = VI_WOO_ALIDROPSHIP_Admin_Settings::load_template(
+					'admin/import-list/html-import-list-empty.php',
+					array(
+						'paged'            => $paged,
+						'vi_wad_search_id' => $vi_wad_search_id,
+						'keyword'          => $keyword,
+					),
+					true
+				);
 			}
 			wp_reset_postdata();
 			echo wp_kses( $pagination_html, VI_WOO_ALIDROPSHIP_DATA::allow_html() );
@@ -3346,300 +2627,14 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 	}
 
 	public static function variation_html( $key, $parent, $attributes, $manage_stock, $variations, $use_different_currency, $currency, $product_id, $woocommerce_currency_symbol, $decimals, $lazy_load = true, $coutry = '', $company = '' ) {
-		?>
-        <thead>
-        <tr>
-            <td width="1%"></td>
-            <td class="<?php echo esc_attr( self::set( 'fix-width' ) ) ?>">
-                <input type="checkbox" checked class="<?php echo esc_attr( self::set( array( 'variations-bulk-enable', 'variations-bulk-enable-' . $key ) ) ) ?>">
-            </td>
-            <td class="<?php echo esc_attr( self::set( 'fix-width' ) ) ?>">
-                <input type="checkbox" checked class="<?php echo esc_attr( self::set( array( 'variations-bulk-select-image' ) ) ) ?>">
-            </td>
-            <th class="<?php echo esc_attr( self::set( 'fix-width' ) ) ?>"><?php esc_html_e( 'Default variation', 'woo-alidropship' ) ?></th>
-            <th><?php esc_html_e( 'Sku', 'woo-alidropship' ) ?></th>
-			<?php
-			if ( is_array( $parent ) && count( $parent ) ) {
-				foreach ( $parent as $parent_k => $parent_v ) {
-					?>
-                    <th class="<?php echo esc_attr( self::set( 'attribute-filter-list-container' ) ) ?>">
-						<?php
-						$attribute_name = isset( $attributes[ $parent_k ]['name'] ) ? $attributes[ $parent_k ]['name'] : VI_WOO_ALIDROPSHIP_DATA::get_attribute_name_by_slug( $parent_v );
-						echo esc_html( $attribute_name );
-						$attribute_values = isset( $attributes[ $parent_k ]['values'] ) ? $attributes[ $parent_k ]['values'] : array();
-						if ( count( $attribute_values ) ) {
-							?>
-                            <ul class="<?php echo esc_attr( self::set( 'attribute-filter-list' ) ) ?>"
-                                data-attribute_slug="<?php echo esc_attr( $parent_v ) ?>">
-								<?php
-								foreach ( $attribute_values as $attribute_value ) {
-									?>
-                                    <li class="<?php echo esc_attr( self::set( 'attribute-filter-item' ) ) ?>"
-                                        title="<?php echo esc_attr( $attribute_value ) ?>"
-                                        data-attribute_slug="<?php echo esc_attr( $parent_v ) ?>"
-                                        data-attribute_value="<?php echo esc_attr( trim( $attribute_value ) ) ?>"><?php echo esc_html( $attribute_value ) ?></li>
-									<?php
-								}
-								?>
-                            </ul>
-							<?php
-						}
-						?>
-                    </th>
-					<?php
-				}
-			}
-			$show_shipping_option            = self::$settings->get_params( 'show_shipping_option' );
-			$shipping_cost_after_price_rules = self::$settings->get_params( 'shipping_cost_after_price_rules' );
-			$shipping_cost_html              = '';
-			$shipping_cost                   = 0;
-			if ( $show_shipping_option ) {
-				$shipping_info      = self::get_shipping_info( $product_id, $coutry, $company );
-				$shipping_cost      = abs( VI_WOO_ALIDROPSHIP_DATA::string_to_float( $shipping_info['shipping_cost'] ) );
-				$shipping_cost_html = $shipping_info['shipping_cost'] === ''
-					? esc_html__( 'Not available', 'woo-alidropship' )
-					: wc_price( $shipping_info['shipping_cost'], array(
-						'currency'     => $currency,
-						'decimals'     => 2,
-						'price_format' => '%1$s&nbsp;%2$s'
-					) );
-				if ( $use_different_currency && $shipping_cost ) {
-					$shipping_cost_html .= '(' . wc_price( self::$settings->process_exchange_price( $shipping_cost ) ) . ')';
-				}
-				?>
-                <th class="<?php echo esc_attr( self::set( 'sale-price-col' ) ) ?>"><?php esc_html_e( 'Shipping cost', 'woo-alidropship' ) ?>
-					<?php self::shipping_option_html( $shipping_info, $key, $product_id ); ?>
-                </th>
-				<?php
-			}
-			?>
-            <th><?php esc_html_e( 'Cost', 'woo-alidropship' ) ?>
-				<?php
-				if ( $show_shipping_option && ! $shipping_cost_after_price_rules ) {
-					?>
-                    <div><?php esc_html_e( '(price+shipping)', 'woo-alidropship' ) ?></div>
-					<?php
-				}
-				?>
-            </th>
-            <th class="<?php echo esc_attr( self::set( 'sale-price-col' ) ) ?>"><?php esc_html_e( 'Sale price', 'woo-alidropship' ) ?>
-                <div class="<?php echo esc_attr( self::set( 'set-price' ) ) ?>"
-                     data-set_price="sale_price"><?php esc_html_e( 'Set price', 'woo-alidropship' ) ?></div>
-            </th>
-            <th class="<?php echo esc_attr( self::set( 'regular-price-col' ) ) ?>"><?php esc_html_e( 'Regular price', 'woo-alidropship' ) ?>
-                <div class="<?php echo esc_attr( self::set( 'set-price' ) ) ?>"
-                     data-set_price="regular_price"><?php esc_html_e( 'Set price', 'woo-alidropship' ) ?></div>
-            </th>
-			<?php
-			if ( $manage_stock ) {
-				?>
-                <th class="<?php echo esc_attr( self::set( 'inventory-col' ) ) ?>"><?php esc_html_e( 'Inventory', 'woo-alidropship' ) ?></th>
-				<?php
-			}
-			?>
-        </tr>
-        </thead>
-        <tbody>
-		<?php
-		foreach ( $variations as $variation_key => $variation ) {
-
-			$variation_image = $variation['image'];
-			$inventory       = intval( $variation['stock'] );
-			if ( $shipping_cost_after_price_rules ) {
-				$variation_sale_price    = VI_WOO_ALIDROPSHIP_DATA::string_to_float( $variation['sale_price'] );
-				$variation_regular_price = VI_WOO_ALIDROPSHIP_DATA::string_to_float( $variation['regular_price'] );
-				$price                   = $variation_sale_price ? $variation_sale_price : $variation_regular_price;
-				$sale_price              = self::$settings->process_price( $price, true );
-				if ( $sale_price ) {
-					$sale_price += $shipping_cost;
-				}
-				$regular_price = self::$settings->process_price( $price ) + $shipping_cost;
-			} else {
-				$variation_sale_price    = $variation['sale_price'] ? ( VI_WOO_ALIDROPSHIP_DATA::string_to_float( $variation['sale_price'] ) + $shipping_cost ) : VI_WOO_ALIDROPSHIP_DATA::string_to_float( $variation['sale_price'] );
-				$variation_regular_price = VI_WOO_ALIDROPSHIP_DATA::string_to_float( $variation['regular_price'] ) + $shipping_cost;
-				$price                   = $variation_sale_price ? $variation_sale_price : $variation_regular_price;
-				$sale_price              = self::$settings->process_price( $price, true );
-				$regular_price           = self::$settings->process_price( $price );
-			}
-			$profit      = $variation_sale_price ? ( $sale_price - $variation_sale_price ) : ( $regular_price - $variation_regular_price );
-			$cost_html   = wc_price( $price, array(
-				'currency'     => $currency,
-				'decimals'     => 2,
-				'price_format' => '%1$s&nbsp;%2$s'
-			) );
-			$profit_html = wc_price( $profit, array(
-				'currency'     => $currency,
-				'decimals'     => 2,
-				'price_format' => '%1$s&nbsp;%2$s'
-			) );
-			if ( $use_different_currency ) {
-				$cost_html   .= '(' . wc_price( self::$settings->process_exchange_price( $price ) ) . ')';
-				$profit_html .= '(' . wc_price( self::$settings->process_exchange_price( $profit ) ) . ')';
-			}
-			$sale_price    = self::$settings->process_exchange_price( $sale_price );
-			$regular_price = self::$settings->process_exchange_price( $regular_price );
-			$image_src     = $variation_image ? $variation_image : wc_placeholder_img_src();
-			?>
-            <tr class="<?php echo esc_attr( self::set( 'product-variation-row' ) ) ?>">
-                <td><?php echo esc_html( $variation_key + 1 ) ?></td>
-                <td>
-                    <input type="checkbox" checked
-                           class="<?php echo esc_attr( self::set( array(
-						       'variation-enable',
-						       'variation-enable-' . $key,
-						       'variation-enable-' . $key . '-' . $variation_key
-					       ) ) ) ?>">
-                </td>
-                <td>
-                    <div class="<?php echo esc_attr( self::set( array( 'variation-image', 'selected-item' ) ) ) ?>">
-                        <span class="<?php echo esc_attr( self::set( 'selected-item-icon-check' ) ) ?>"> </span>
-                        <img style="width: 64px;height: 64px"
-                             src="<?php echo esc_url( $lazy_load ? VI_WOO_ALIDROPSHIP_IMAGES . 'loading.gif' : $image_src ) ?>"
-                             data-image_src="<?php echo esc_url( $image_src ) ?>"
-                             class="<?php echo esc_attr( self::set( 'import-data-variation-image' ) ) ?>">
-                        <input type="hidden"
-                               name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][' . $variation_key . '][image]' ) ?>"
-                               value="<?php echo esc_attr( $variation_image ? $variation_image : '' ) ?>">
-                    </div>
-                </td>
-                <td><input type="radio"
-                           class="<?php echo esc_attr( self::set( 'import-data-variation-default' ) ) ?>"
-                           name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][default_variation]' ) ?>"
-                           value="<?php echo esc_attr( $variation['skuAttr'] ) ?>">
-                </td>
-                <td>
-                    <div>
-                        <input type="text"
-                               name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][' . $variation_key . '][sku]' ) ?>"
-                               value="<?php echo esc_attr( $variation['sku'] ) ?>"
-                               class="<?php echo esc_attr( self::set( 'import-data-variation-sku' ) ) ?>">
-                        <input type="hidden"
-                               name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][' . $variation_key . '][skuId]' ) ?>"
-                               value="<?php echo esc_attr( $variation['skuId'] ) ?>">
-                        <input type="hidden"
-                               name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][' . $variation_key . '][skuAttr]' ) ?>"
-                               value="<?php echo esc_attr( $variation['skuAttr'] ) ?>">
-                    </div>
-                </td>
-				<?php
-				if ( is_array( $parent ) && count( $parent ) ) {
-					foreach ( $parent as $parent_k => $parent_v ) {
-						?>
-                        <td>
-                            <input type="text" readonly
-                                   data-attribute_slug="<?php echo esc_attr( $parent_v ) ?>"
-                                   data-attribute_value="<?php echo esc_attr( isset( $variation['attributes'][ $parent_v ] ) ? trim( $variation['attributes'][ $parent_v ] ) : '' ) ?>"
-                                   name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][' . $variation_key . '][attributes][' . $parent_v . ']' ) ?>"
-                                   class="<?php echo esc_attr( self::set( 'import-data-variation-attribute' ) ) ?>"
-                                   value="<?php echo esc_attr( isset( $variation['attributes'][ $parent_v ] ) ? $variation['attributes'][ $parent_v ] : '' ) ?>">
-                        </td>
-						<?php
-					}
-				}
-				if ( $shipping_cost_html !== '' ) {
-					?>
-                    <td>
-                        <div class="<?php echo esc_attr( self::set( 'price-field' ) ) ?>">
-                            <span class="<?php echo esc_attr( self::set( 'import-data-shipping-cost' ) ) ?>"><?php echo wp_kses( $shipping_cost_html, VI_WOO_ALIDROPSHIP_DATA::allow_html() )  ?></span>
-                        </div>
-                    </td>
-					<?php
-				}
-				?>
-                <td>
-                    <div class="<?php echo esc_attr( self::set( 'price-field' ) ) ?>">
-                        <span class="<?php echo esc_attr( self::set( 'import-data-variation-cost' ) ) ?>"><?php echo wp_kses( $cost_html , VI_WOO_ALIDROPSHIP_DATA::allow_html())  ?></span>
-                    </div>
-                </td>
-                <td>
-                    <div class="vi-ui left labeled input">
-                        <label for="amount"
-                               class="vi-ui label"><?php echo esc_html( $woocommerce_currency_symbol ) ?></label>
-                        <input type="number" min="0"
-                               step="<?php echo esc_attr( $decimals ) ?>"
-                               value="<?php echo esc_attr( $sale_price ) ?>"
-                               name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][' . $variation_key . '][sale_price]' ) ?>"
-                               class="<?php echo esc_attr( self::set( 'import-data-variation-sale-price' ) ) ?>">
-                    </div>
-                </td>
-                <td>
-                    <div class="vi-ui left labeled input">
-                        <label for="amount"
-                               class="vi-ui label"><?php echo esc_html( $woocommerce_currency_symbol ) ?></label>
-                        <input type="number" min="0"
-                               step="<?php echo esc_attr( $decimals ) ?>"
-                               value="<?php echo esc_attr( $regular_price ) ?>"
-                               name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][' . $variation_key . '][regular_price]' ) ?>"
-                               class="<?php echo esc_attr( self::set( 'import-data-variation-regular-price' ) ) ?>">
-                    </div>
-                </td>
-				<?php
-				if ( $manage_stock ) {
-					?>
-                    <td>
-                        <input type="number" min="0"
-                               step="<?php echo esc_attr( $decimals ) ?>"
-                               value="<?php echo esc_attr( $inventory ) ?>"
-                               name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][' . $variation_key . '][stock]' ) ?>"
-                               class="<?php echo esc_attr( self::set( 'import-data-variation-inventory' ) ) ?>">
-                    </td>
-					<?php
-				}
-				?>
-
-            </tr>
-			<?php
-		}
-		?>
-        </tbody>
-		<?php
+		VI_WOO_ALIDROPSHIP_Admin_Settings::load_template(
+			'admin/import-list/html-variation-table.php',
+			compact( 'key', 'parent', 'attributes', 'manage_stock', 'variations', 'use_different_currency', 'currency', 'product_id', 'woocommerce_currency_symbol', 'decimals', 'lazy_load', 'coutry', 'company' )
+		);
 	}
 
 	public static function shipping_option_html( $shipping_info, $key, $product_id, $product_type = 'variable' ) {
-		$wc_country       = new WC_Countries();
-		$countries        = $wc_country->get_countries();
-		$shipping_company = $shipping_info['company'];
-		?>
-        <div class="<?php echo esc_attr( self::set( 'shipping-info' ) ) ?>"
-             data-product_index="<?php echo esc_attr( $key ) ?>"
-             data-product_type="<?php echo esc_attr( $product_type ) ?>"
-             data-product_id="<?php echo esc_attr( $product_id ) ?>">
-			<?php
-			if ( !empty( $shipping_info['freight'] ) ) {
-				?>
-                <div class="<?php echo esc_attr( self::set( 'shipping-info-company-wrap' ) ) ?>">
-                    <select name="<?php echo esc_attr( self::set( 'shipping-info-company', true ) ) ?>"
-                            class="vi-ui dropdown fluid <?php echo esc_attr( self::set( 'shipping-info-company' ) ) ?>">
-						<?php
-						foreach ( $shipping_info['freight'] as $freight ) {
-							$selected = '';
-							$freight_company = $freight['company'] ??'';
-							if (!$freight_company){
-								continue;
-							}
-							if ($shipping_company === $freight_company) {
-								$selected = 'selected';
-								$found    = true;
-							}
-							$delivery_time   = self::process_delivery_time(  $freight['delivery_time']  ?? ''  );
-							$shipping_amount = $freight['shipping_cost'] ?? VI_WOO_ALIDROPSHIP_DATA::get_freight_amount( $freight );
-							$company         = !empty( $freight['company_name'] ) ? $freight['company_name'] : $freight_company;
-							?>
-                            <option value="<?php echo esc_attr( $freight_company ) ?>" <?php echo esc_attr( $selected ) ?>><?php echo esc_html( "\${$shipping_amount}-{$company}({$delivery_time})" ) ?></option>
-							<?php
-						}
-						?>
-                    </select>
-                </div>
-				<?php
-			} elseif ( $product_type === 'simple' ) {
-				?>
-                <div class="<?php echo esc_attr( self::set( 'shipping-info-company-wrap' ) ) ?>"><?php esc_html_e( 'Not available', 'woo-alidropship' ) ?></div>
-				<?php
-			}
-			?>
-        </div>
-		<?php
+		VI_WOO_ALIDROPSHIP_Admin_Settings::load_template( 'admin/import-list/html-shipping-option.php', compact( 'shipping_info', 'key', 'product_id', 'product_type' ) );
 	}
 
 	public static function simple_product_price_field_html( $key, $manage_stock, $variations, $use_different_currency, $currency, $product_id, $woocommerce_currency_symbol, $decimals, $coutry = '', $company = '' ) {
@@ -3702,62 +2697,25 @@ class VI_WOO_ALIDROPSHIP_Admin_Import_List {
 		}
 		$sale_price    = self::$settings->process_exchange_price( $sale_price );
 		$regular_price = self::$settings->process_exchange_price( $regular_price );
-		?>
-        <div class="field <?php echo esc_attr( self::set( 'simple-product-price-field' ) ) ?>">
-            <input type="hidden"
-                   name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][0][skuId]' ) ?>"
-                   value="<?php echo esc_attr( $variations[0]['skuId'] ) ?>">
-            <div class="equal width fields">
-				<?php echo wp_kses( $shipping_cost_html, VI_WOO_ALIDROPSHIP_DATA::allow_html() ); ?>
-                <div class="field">
-                    <label><?php echo wp_kses( $cost_label, VI_WOO_ALIDROPSHIP_DATA::allow_html() );  ?></label>
-                    <div class="<?php echo esc_attr( self::set( 'price-field' ) ) ?>">
-						<?php echo wp_kses( $cost_html , VI_WOO_ALIDROPSHIP_DATA::allow_html())  ?>
-                    </div>
-                </div>
-                <div class="field">
-                    <label><?php esc_html_e( 'Sale price', 'woo-alidropship' ) ?></label>
-                    <div class="vi-ui left labeled input">
-                        <label for="amount"
-                               class="vi-ui label"><?php echo esc_html( $woocommerce_currency_symbol ) ?></label>
-                        <input
-                                type="number" min="0"
-                                step="<?php echo esc_attr( $decimals ) ?>"
-                                value="<?php echo esc_attr( $sale_price ) ?>"
-                                name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][0][sale_price]' ) ?>"
-                                class="<?php echo esc_attr( self::set( 'import-data-variation-sale-price' ) ) ?>">
-                    </div>
-                </div>
-                <div class="field">
-                    <label><?php esc_html_e( 'Regular price', 'woo-alidropship' ) ?></label>
-                    <div class="vi-ui left labeled input">
-                        <label for="amount"
-                               class="vi-ui label"><?php echo esc_html( $woocommerce_currency_symbol ) ?></label>
-                        <input type="number" min="0"
-                               step="<?php echo esc_attr( $decimals ) ?>"
-                               value="<?php echo esc_attr( $regular_price ) ?>"
-                               name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][0][regular_price]' ) ?>"
-                               class="<?php echo esc_attr( self::set( 'import-data-variation-regular-price' ) ) ?>">
-                    </div>
-                </div>
-				<?php
-				if ( $manage_stock ) {
-					?>
-                    <div class="field">
-                        <label><?php esc_html_e( 'Inventory', 'woo-alidropship' ) ?></label>
-                        <input
-                                type="number" min="0"
-                                step="<?php echo esc_attr( $decimals ) ?>"
-                                value="<?php echo esc_attr( $inventory ) ?>"
-                                name="<?php echo esc_attr( 'vi_wad_product[' . $product_id . '][variations][0][stock]' ) ?>"
-                                class="<?php echo esc_attr( self::set( 'import-data-variation-inventory' ) ) ?>">
-                    </div>
-					<?php
-				}
-				?>
-            </div>
-        </div>
-		<?php
+		VI_WOO_ALIDROPSHIP_Admin_Settings::load_template(
+			'admin/import-list/html-simple-price-fields.php',
+			compact(
+				'key',
+				'manage_stock',
+				'variations',
+				'use_different_currency',
+				'currency',
+				'product_id',
+				'woocommerce_currency_symbol',
+				'decimals',
+				'shipping_cost_html',
+				'cost_label',
+				'sale_price',
+				'regular_price',
+				'cost_html',
+				'inventory'
+			)
+		);
 	}
 
 	public static function load_variations_ajax( $variations ) {

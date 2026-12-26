@@ -1001,7 +1001,6 @@ if ( ! class_exists( 'Ali_Product_Query' ) ) {
 				$fields   = isset( $clauses['fields'] ) ? $clauses['fields'] : '';
 				$limits   = isset( $clauses['limits'] ) ? $clauses['limits'] : '';
 			}
-//		do_action( 'posts_selection', $where . $groupby . $orderby . $limits . $join );
 			if ( ! $q['suppress_filters'] ) {
 				$where    = apply_filters_ref_array( 'posts_where_request', array( $where, &$this ) );
 				$groupby  = apply_filters_ref_array( 'posts_groupby_request', array( $groupby, &$this ) );

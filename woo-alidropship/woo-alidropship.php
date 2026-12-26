@@ -3,7 +3,7 @@
  * Plugin Name: ALD - Dropshipping and Fulfillment for AliExpress and WooCommerce
  * Plugin URI: https://villatheme.com/extensions/aliexpress-dropshipping-and-fulfillment-for-woocommerce/
  * Description: Transfer data from AliExpress products to WooCommerce effortlessly and fulfill WooCommerce orders to AliExpress automatically.
- * Version: 2.2.7
+ * Version: 2.2.9
  * Author: VillaTheme(villatheme.com)
  * Author URI: http://villatheme.com
  * License:           GPL v2 or later
@@ -12,16 +12,16 @@
  * Domain Path: /languages
  * Copyright 2019-2026 VillaTheme.com. All rights reserved.
  * Requires at least: 6.2
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Requires Plugins: woocommerce
- * WC tested up to: 11.2
+ * WC tested up to: 11.4
  * Requires PHP: 7.4
  **/
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-define( 'VI_WOO_ALIDROPSHIP_VERSION', '2.2.7' );
+define( 'VI_WOO_ALIDROPSHIP_VERSION', '2.2.9' );
 define( 'VI_WOO_ALIDROPSHIP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VI_WOO_ALIDROPSHIP_INCLUDES', VI_WOO_ALIDROPSHIP_DIR . "includes" . DIRECTORY_SEPARATOR );
 
@@ -135,11 +135,13 @@ class VI_WOO_ALIDROPSHIP {
 				$params['billing_neighborhood_meta_key']  = '_billing_neighborhood';
 				$params['shipping_neighborhood_meta_key'] = '_shipping_neighborhood';
 			}
-			$posts = get_posts( [ 'post_type' => 'vi_wad_draft_product', 'numberposts' => 1, 'post_status' => 'any' ] );
-			if ( empty( $posts ) ) {
-				update_option( 'ald_deleted_old_posts_data', true );
-				update_option( 'ald_migrated_to_new_table', true );
-				$params['ald_table'] = 1;
+			if (!get_option('ald_migrated_to_new_table')) {
+				$posts = get_posts( [ 'post_type' => 'vi_wad_draft_product', 'numberposts' => 1, 'post_status' => 'any' ] );
+				if ( empty( $posts ) ) {
+					update_option( 'ald_deleted_old_posts_data', true );
+					update_option( 'ald_migrated_to_new_table', true );
+					$params['ald_table'] = 1;
+				}
 			}
 			update_option( 'wooaliexpressdropship_params', $params );
 			add_action( 'activated_plugin', array( $this, 'after_activated' ) );

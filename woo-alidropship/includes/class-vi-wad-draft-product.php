@@ -51,18 +51,15 @@ if ( ! class_exists( 'Vi_Wad_Draft_Product' ) ) {
 				'show_ui'             => false,
 				'show_in_menu'        => false,
 				'query_var'           => true,
-//				'rewrite'             => array( 'slug' => 'email-subscribe' ),
 				'capability_type'     => 'post',
 				'capabilities'        => array(
 					'create_posts' => false,
 				),
 				'map_meta_cap'        => true,
 				'has_archive'         => false,
-//				'taxonomies'          => array( 'wcb_email_campaign' ),
 				'hierarchical'        => false,
 				'menu_position'       => 2,
 				'supports'            => array( 'title' ),
-//				'menu_icon'           => "dashicons-products",
 				'exclude_from_search' => true,
 				'can_export' => false,
 			);

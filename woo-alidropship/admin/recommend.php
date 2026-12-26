@@ -83,14 +83,12 @@ class VI_WOO_ALIDROPSHIP_Admin_Recommend {
 				'pro'                 => '',
 				'name'                => 'Bulky – Bulk Edit Products for WooCommerce',
 				'message_not_install' => __( 'Quickly and easily edit your products in bulk with <strong>Bulky – Bulk Edit Products for WooCommerce</strong>', 'woo-alidropship' ),
-				//				'message_not_active'  => __( '<strong>Bulky – Bulk Edit Products for WooCommerce</strong> is currently inactive. Activate it to quickly edit your products in bulk', 'woo-alidropship' ),
 			),
 			array(
 				'slug'                => 'email-template-customizer-for-woo',
 				'pro'                 => 'woocommerce-email-template-customizer',
 				'name'                => 'Email Template Customizer for WooCommerce',
 				'message_not_install' => __( 'Try our brand new <strong>Email Template Customizer for WooCommerce</strong> plugin to easily customize your WooCommerce emails and make them more beautiful and professional.', 'woo-alidropship' ),
-				//				'message_not_active'  => __( '<strong>Email Template Customizer for WooCommerce</strong> is currently inactive. Activate it to customize WooCommerce emails with ease and make your customers more satisfied when receiving your emails.', 'woo-alidropship' ),
 			),
 			array(
 				'slug'                => 'vargal-additional-variation-gallery-for-woo',
@@ -139,18 +137,6 @@ class VI_WOO_ALIDROPSHIP_Admin_Recommend {
 				wp_enqueue_style( 'viwad-recommended_plugins' );
 				wp_add_inline_style( 'viwad-recommended_plugins', '.fist-col { min-width: 300px;}.vi-wad-plugin-name {font-weight: 600;}.vi-wad-plugin-name a { text-decoration: none;}' );
 			}
-/*
-			$wad_dismiss_nonce = isset( $_REQUEST['wad_dismiss_nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['wad_dismiss_nonce'] ) ) : '';
-			$dismiss_plugin    = isset( $_REQUEST['plugin'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['plugin'] ) ) : '';
-			if ( wp_verify_nonce( $wad_dismiss_nonce, 'wad_dismiss_nonce' ) ) {
-				$option = $dismiss_plugin ? "{$this->dismiss}__{$dismiss_plugin}" : $this->dismiss;
-				if ( ! get_option( $option ) ) {
-					update_option( $option, time() );
-				}
-			}
-			if ( ! get_option( $this->dismiss ) ) {
-				add_action( 'admin_notices', array( $this, 'admin_notices' ) );
-			}*/
 		}
 	}
 

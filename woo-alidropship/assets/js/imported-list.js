@@ -300,7 +300,6 @@ jQuery(document).ready(function ($) {
                     if (response.status === 'success') {
                         let $product_container = $('#vi-wad-product-item-id-' + product_id);
                         $product_container.find('div.content').eq(0).prepend(response.data);
-                        // $product_container.vi_accordion('close', 0);
                         $current_button_override.remove();
                         $product_container.find('.vi-wad-button-override-container').append(response.button_override_html);
                         vi_wad_delete_product_options_hide();

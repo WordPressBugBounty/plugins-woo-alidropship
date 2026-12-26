@@ -86,8 +86,6 @@ if ( ! class_exists( 'Vi_WAD_Background_Import_Product' ) ) {
 							Ali_Product_Table::update_post_meta( $parent_id, '_vi_wad_woo_id', $product_id );
 						}
 
-						//			// Set up its categories
-						//			wp_set_object_terms( $product_id, $product_data['categories'], 'product_cat' );
 						wp_set_object_terms( $product_id, 'variable', 'product_type' ); // Set it to a variable product type
 						/*download image gallery*/
 						$dispatch = false;
@@ -127,6 +125,9 @@ if ( ! class_exists( 'Vi_WAD_Background_Import_Product' ) ) {
 						/*Create product variation*/
 						$this->import_product_variation( $product_id, $item, $dispatch );
 						vi_wad_set_catalog_visibility( $product_id, $catalog_visibility );
+						if ( $parent_id ) {
+							ALD_Post::cleanup_imported_draft_payload( $parent_id );
+						}
 					}
 				} else {
 					/*Create data for product*/
@@ -165,8 +166,6 @@ if ( ! class_exists( 'Vi_WAD_Background_Import_Product' ) ) {
 							) );
 							Ali_Product_Table::update_post_meta( $parent_id, '_vi_wad_woo_id', $product_id );
 						}
-						//			// Set up its categories
-						//			wp_set_object_terms( $product_id, $product_data['categories'], 'product_cat' );
 						wp_set_object_terms( $product_id, 'simple', 'product_type' ); // Set it to a variable product type
 						/*download image gallery*/
 						$dispatch = false;
@@ -210,6 +209,9 @@ if ( ! class_exists( 'Vi_WAD_Background_Import_Product' ) ) {
 						$product = wc_get_product( $product_id );
 						if ( $product ) {
 							$product->save();
+						}
+						if ( $parent_id ) {
+							ALD_Post::cleanup_imported_draft_payload( $parent_id );
 						}
 					}
 				}

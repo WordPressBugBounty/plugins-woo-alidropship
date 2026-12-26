@@ -123,21 +123,21 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 			$this->namespace, '/auth/request_order', array(
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'request_order_auth' ),
-				'permission_callback' => array( $this, 'permissions_check' ),
+				'permission_callback' => array( $this, 'permissions_check_read_order' ),
 			)
 		);
 		register_rest_route(
 			$this->namespace, '/auth/response_order', array(
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'response_order_auth' ),
-				'permission_callback' => array( $this, 'permissions_check' ),
+				'permission_callback' => array( $this, 'permissions_check_edit_order' ),
 			)
 		);
 		register_rest_route(
 			$this->namespace, '/auth/sync_order', array(
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'sync_order_auth' ),
-				'permission_callback' => array( $this, 'permissions_check' ),
+				'permission_callback' => array( $this, 'permissions_check_edit_orders' ),
 			)
 		);
 		register_rest_route(
@@ -254,8 +254,51 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 		return true;
 	}
 
+	/**
+	 * @param $request WP_REST_Request
+	 *
+	 * @return bool|WP_Error
+	 */
+	public function permissions_check_read_order( $request ) {
+		$order_id = $request->get_param( 'order_id' );
+		$allowed  = apply_filters( 'vi_wad_rest_check_shop_order_read_permission', wc_rest_check_post_permissions( 'shop_order', 'read', $order_id ), $order_id );
+		$allowed  = apply_filters( 'vi_wad_rest_permissions_check_read_order', $allowed, $request );
+		do_action( 'vi_wad_rest_permissions_check_read_order', $allowed, $request );
+
+		if ( ! $allowed ) {
+			return new WP_Error( 'woocommerce_rest_cannot_read', esc_html__( 'Unauthorized', 'woo-alidropship' ), array( 'status' => rest_authorization_required_code() ) );
+		}
+
+		return true;
+	}
+
+	/**
+	 * @param $request WP_REST_Request
+	 *
+	 * @return bool|WP_Error
+	 */
 	public function permissions_check_edit_orders( $request ) {
-		if ( ! wc_rest_check_post_permissions( 'shop_order', 'create' ) ) {
+		$allowed = apply_filters( 'vi_wad_rest_permissions_check_edit_orders', wc_rest_check_post_permissions( 'shop_order', 'create' ), $request );
+		do_action( 'vi_wad_rest_permissions_checked_edit_orders', $allowed, $request );
+
+		if ( ! $allowed ) {
+			return new WP_Error( 'woocommerce_rest_cannot_edit', esc_html__( 'Unauthorized', 'woo-alidropship' ), array( 'status' => rest_authorization_required_code() ) );
+		}
+
+		return true;
+	}
+
+	/**
+	 * @param $request WP_REST_Request
+	 *
+	 * @return bool|WP_Error
+	 */
+	public function permissions_check_edit_order( $request ) {
+		$order_id = $request->get_param( 'fromOrderId' );
+		$allowed  = apply_filters( 'vi_wad_rest_permissions_check_edit_order', wc_rest_check_post_permissions( 'shop_order', 'edit', $order_id ), $request );
+		do_action( 'vi_wad_rest_permissions_checked_edit_order', $allowed, $request );
+
+		if ( ! $allowed ) {
 			return new WP_Error( 'woocommerce_rest_cannot_edit', esc_html__( 'Unauthorized', 'woo-alidropship' ), array( 'status' => rest_authorization_required_code() ) );
 		}
 
@@ -579,7 +622,6 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 					)
 				)
 			);
-//			$the_query = new WP_Query( $args );
 			$the_query = VI_WOO_ALIDROPSHIP_DATA::is_ald_table() ? new Ali_Product_Query( $args ) : new WP_Query( $args );
 
 			$imported = array();
@@ -625,6 +667,16 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 			$from_order_id = $request->get_param( 'fromOrderId' );
 			$order         = wc_get_order( $from_order_id );
 			if ( $from_order_id && $order ) {
+				$can_edit = apply_filters( 'vi_wad_rest_response_order_can_edit', wc_rest_check_post_permissions( 'shop_order', 'edit', $from_order_id ), $from_order_id, $request );
+				do_action( 'vi_wad_rest_response_order_before_update', $from_order_id, $can_edit, $request );
+				if (! $can_edit ) {
+					wp_send_json_error(
+						array(
+							'message' => esc_html__( 'Unauthorized', 'woo-alidropship' ),
+						),
+						rest_authorization_required_code()
+					);
+				}
 				$order_items = $order->get_items();
 				if ( count( $order_items ) ) {
 					foreach ( $matchOrders as $matchOrder ) {
@@ -638,7 +690,7 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 						foreach ( $order_items as $item_id => $item ) {
 							$product_id     = $item['product_id'];
 							$ali_product_id = get_post_meta( $product_id, '_vi_wad_aliexpress_product_id', true );
-							if ( in_array( $ali_product_id, $matchProductIds ) ) {
+							if ( $ali_product_id && in_array( $ali_product_id, $matchProductIds, true ) ) {
 								$match_aliexpress_order_ids = wc_get_order_item_meta( $item_id, '_vi_wad_match_aliexpress_order_id', false );
 								if ( ! in_array( $ali_order_id, $match_aliexpress_order_ids ) ) {
 									wc_add_order_item_meta( $item_id, '_vi_wad_match_aliexpress_order_id', $ali_order_id );
@@ -762,8 +814,21 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 				}
 				$item_response['status']  = 'success';
 				$item_response['message'] = esc_html__( 'Order synced successfully', 'woo-alidropship' );
+				$error_count              = 0;
+				$matched_orders           = 0;
 				foreach ( $q_result as $item ) {
-					$order_item_id      = $item['order_item_id'];
+					$order_item_id = $item['order_item_id'];
+					$order_id      = wc_get_order_id_by_order_item_id( $order_item_id );
+					if ( ! $order_id ) {
+						continue;
+					}
+					$matched_orders ++;
+					$can_edit = apply_filters( 'vi_wad_rest_save_order_data_can_edit', wc_rest_check_post_permissions( 'shop_order', 'edit', $order_id ), $order_id, $ali_order_id );
+					do_action( 'vi_wad_rest_save_order_data_before_update', $order_id, $order_item_id, $can_edit, $ali_order_id );
+					if ( ! $can_edit ) {
+						$error_count ++;
+						continue;
+					}
 					$order_item_ids[]   = $order_item_id;
 					$item_tracking_data = wc_get_order_item_meta( $order_item_id, '_vi_wot_order_item_tracking_data', true );
 					if ( $tracking_number ) {
@@ -826,6 +891,10 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 						wc_update_order_item_meta( $order_item_id, '_vi_wad_aliexpress_order_item_status', 'shipped' );
 					}
 				}
+				if ( $matched_orders && $error_count === $matched_orders ) {
+					$item_response['status']  = 'error';
+					$item_response['message'] = esc_html__( 'Unauthorized', 'woo-alidropship' );
+				}
 
 			} else {
 				$query    = $wpdb->prepare( "Select * from {$wpdb->prefix}woocommerce_order_itemmeta where meta_key='_vi_wad_match_aliexpress_order_id' and meta_value=%s", $ali_order_id );
@@ -835,8 +904,21 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 						$orderDetails = self::get_order_details( $orderTotal );
 						VI_WOO_ALIDROPSHIP_Ali_Orders_Info_Table::insert( $ali_order_id, $orderDetails['currency'], $orderDetails['total'] );
 					}
+					$error_count    = 0;
+					$matched_orders = 0;
 					foreach ( $q_result as $item ) {
-						$order_item_id    = $item['order_item_id'];
+						$order_item_id = $item['order_item_id'];
+						$order_id      = wc_get_order_id_by_order_item_id( $order_item_id );
+						if ( ! $order_id ) {
+							continue;
+						}
+						$matched_orders ++;
+						$can_edit = apply_filters( 'vi_wad_rest_save_order_data_can_edit', wc_rest_check_post_permissions( 'shop_order', 'edit', $order_id ), $order_id, $ali_order_id );
+						do_action( 'vi_wad_rest_save_order_data_before_update', $order_id, $order_item_id, $can_edit, $ali_order_id );
+						if (  ! $can_edit ) {
+							$error_count ++;
+							continue;
+						}
 						$order_item_ids[] = $order_item_id;
 						if ( wc_update_order_item_meta( $order_item_id, '_vi_wad_aliexpress_order_id', $ali_order_id ) ) {
 							wc_update_order_item_meta( $order_item_id, '_vi_wad_aliexpress_order_item_status', 'processing' );
@@ -903,6 +985,10 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 								wc_update_order_item_meta( $order_item_id, '_vi_wad_aliexpress_order_item_status', 'shipped' );
 							}
 						}
+					}
+					if ( $matched_orders && $error_count === $matched_orders ) {
+						$item_response['status']  = 'error';
+						$item_response['message'] = esc_html__( 'Unauthorized', 'woo-alidropship' );
 					}
 				} else {
 					$item_response['status']  = 'error';
@@ -992,7 +1078,15 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 		if ( in_array( $status, array_keys( wc_get_order_statuses() ) ) ) {
 			$order_ids = array_unique( array_map( 'wc_get_order_id_by_order_item_id', $order_item_ids ) );
 			foreach ( $order_ids as $order_id ) {
+				$can_edit = apply_filters( 'vi_wad_rest_change_order_status_can_edit', wc_rest_check_post_permissions( 'shop_order', 'edit', $order_id ), $order_id );
+				do_action( 'vi_wad_rest_change_order_status_before_update', $order_id, $can_edit );
+				if (  ! $can_edit ) {
+					continue;
+				}
 				$order                 = wc_get_order( $order_id );
+				if ( ! $order ) {
+					continue;
+				}
 				$items                 = $order->get_items();
 				$sum_ali_order_id      = 0;
 				$sum_ali_tracking_code = 0;
@@ -1216,8 +1310,6 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
 			}
 		}
 
-//		uasort( $result, array( $this, 'sort_by_product_id' ) );
-
 		return $result;
 	}
 
@@ -1410,7 +1502,6 @@ class VI_WOO_ALIDROPSHIP_Admin_API {
         if ($country === 'MX') {
             $rfc_curp_meta_key = self::$settings->get_params('rfc_curp_meta_key');
             if ($rfc_curp_meta_key) {
-//				$rfc_curp = get_post_meta( $order->get_id(), 'rfc_curp_meta_key', true );
                 $rfc_curp = $order->get_meta($rfc_curp_meta_key);
                 if ($rfc_curp) {
                     $result['passportNo'] = trim($rfc_curp);

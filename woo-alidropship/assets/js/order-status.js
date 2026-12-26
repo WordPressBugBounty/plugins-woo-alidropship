@@ -12,10 +12,6 @@ jQuery(document).ready(function ($) {
         }, 1)
     });
 
-    // $('.wad-fulfill-button').on('mouseenter', function () {
-    //     console.log($(this).position());
-    // });
-
     const orderDisplay = {
         run: function () {
             this.display();

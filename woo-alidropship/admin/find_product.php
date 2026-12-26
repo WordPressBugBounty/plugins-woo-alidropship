@@ -232,7 +232,6 @@ class VI_WOO_ALIDROPSHIP_Admin_Find_Product {
 			"HK"    => "Hong Kong,China",
 			"HU"    => "Hungary",
 			"IS"    => "Iceland",
-//			"IN"    => "India",
 			"ID"    => "Indonesia",
 			"IQ"    => "Iraq",
 			"IE"    => "Ireland",

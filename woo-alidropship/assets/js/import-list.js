@@ -405,7 +405,6 @@ jQuery(document).ready(function ($) {
             return;
         }
         let $form = $product_container.find('.vi-wad-product-container');
-        // let data = $form.serializeArray();
         let form_data = $form.find('.vi-ui.tab').not('.vi-wad-variations-tab').find('input,select,textarea').serializeArray();
         let description = $('#wp-vi-wad-product-description-' + product_id + '-wrap').hasClass('tmce-active') ? tinyMCE.get('vi-wad-product-description-' + product_id).getContent() : $('#vi-wad-product-description-' + product_id).val();
         form_data.push({name: 'vi_wad_product[' + product_id + '][description]', value: description});
@@ -630,7 +629,6 @@ jQuery(document).ready(function ($) {
         let $button_container = $button_import.closest('.vi-wad-button-view-and-edit');
         let $product_container = $('#vi-wad-product-item-id-' + product_id);
         let $form = $product_container.find('.vi-wad-product-container');
-        // let data = $form.serializeArray();
         let form_data = $form.find('.vi-ui.tab').not('.vi-wad-variations-tab').find('input,select,textarea').serializeArray();
         let description = $('#wp-vi-wad-product-description-' + product_id + '-wrap').hasClass('tmce-active') ? tinyMCE.get('vi-wad-product-description-' + product_id).getContent() : $('#vi-wad-product-description-' + product_id).val();
         form_data.push({name: 'vi_wad_product[' + product_id + '][description]', value: description});
@@ -1322,8 +1320,6 @@ jQuery(document).ready(function ($) {
                 complete: function () {
                     $button.removeClass('loading');
                     $overlay.addClass('vi-wad-hidden');
-                    // $row.removeClass('vi-wad-attributes-attribute-editing');
-                    // $row.find('input').prop('readonly', true);
                 }
             })
         } else {
@@ -1483,7 +1479,6 @@ jQuery(document).ready(function ($) {
             $('.vi-wad-accordion-bulk-actions-container').fadeIn(200);
         } else {
             $('.vi-wad-accordion-bulk-actions-container').fadeOut(200);
-            // $('select[name="vi_wad_bulk_actions"]').val('none').trigger('change');
             $('.vi-wad-accordion-bulk-actions').dropdown('clear');
         }
     });
@@ -1497,7 +1492,6 @@ jQuery(document).ready(function ($) {
             }
         } else {
             $('.vi-wad-accordion-bulk-actions-container').fadeOut(200);
-            // $('select[name="vi_wad_bulk_actions"]').val('none').trigger('change');
             $('.vi-wad-accordion-bulk-actions').dropdown('clear');
             $checkbox.prop('checked', false).trigger('change');
         }
@@ -1552,7 +1546,6 @@ jQuery(document).ready(function ($) {
                             if ($button.prop('checked')) {
                                 let $container = $button.closest('.vi-wad-accordion');
                                 $container.find('.vi-wad-button-import').not('.vi-wad-hidden').click();
-                                // $container.find('.vi-wad-button-override').not('.vi-wad-hidden').click();
                             }
                         });
                     }
@@ -1572,9 +1565,6 @@ jQuery(document).ready(function ($) {
                     break;
             }
             $('.vi-wad-accordion-bulk-actions').dropdown('clear');
-            // setTimeout(function () {
-            //     $action.val('none').trigger('change');
-            // }, 100)
         }
     });
     body.on('click', '.vi-wad-set-categories-button-set', function () {

@@ -16,14 +16,6 @@
 }
 
 .wad-ali-order-detail .wad-ali-order-item {
-    /*border-bottom: 1px solid #f7f7f7;*/
-}
-
-.wad-ali-order-detail .wad-ali-order-item:first-child {
-    /*border-top: 1px solid #f7f7f7;*/
-}
-
-.wad-ali-order-detail .wad-ali-order-item {
     padding: 7px 20px;
     background-color: white;
     cursor: initial;
@@ -48,10 +40,6 @@
 
 input[type=text] {
     box-shadow: none;
-}
-
-.wad-icon.dashicons {
-    /*vertical-align: sub;*/
 }
 
 .wad-icon.dashicons.dashicons-yes, .wad-ali-order-id {
@@ -87,14 +75,6 @@ button.wad-show-detail:hover {
 .wad-status {
     border-radius: 3px;
     padding: 4px 10px;
-}
-
-a.wad-fulfill-button:active {
-    /*color: #aaa;*/
-}
-
-a.wad-fulfill-button:visited {
-    /*color: white;*/
 }
 
 a:hover {
@@ -183,7 +163,6 @@ a:hover {
     float: right;
     min-height: 33px;
     border-radius: 3px;
-    /*overflow: hidden;*/
     text-align: center;
 }
 

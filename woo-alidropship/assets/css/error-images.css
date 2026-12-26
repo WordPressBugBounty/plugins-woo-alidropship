@@ -24,7 +24,6 @@ form p.search-box select.vi-wad-search-product-id-ajax + .select2-container {
 
 form p.search-box select + .select2-container {
     min-width: unset;
-    /*max-width: calc(100% - 65px);*/
     max-width: 100%;
 }
 

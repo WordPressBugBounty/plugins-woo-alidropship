@@ -365,21 +365,9 @@ if ( ! class_exists( 'Ali_Product_Table' ) ) {
 				 * @param int $post_id Post ID.
 				 *
 				 * @since 5.4.0
-				 *
 				 */
 				$add_trashed_suffix = apply_filters( 'add_trashed_suffix_to_trashed_posts', true, $post_name, $post_id );
-
-				if ( $add_trashed_suffix ) {
-//				wp_add_trashed_suffix_to_post_name_for_trashed_posts( $post_name, $post_id );
-				}
 			}
-
-			// When trashing an existing post, change its slug to allow non-trashed posts to use it.
-			if ( 'trash' === $post_status && 'trash' !== $previous_status && 'new' !== $previous_status ) {
-//			$post_name = wp_add_trashed_suffix_to_post_name_for_post( $post_id );
-			}
-
-//		$post_name = wp_unique_post_slug( $post_name, $post_id, $post_status, $post_type, $post_parent );
 
 			// Don't unslash.
 			$post_mime_type = isset( $postarr['post_mime_type'] ) ? $postarr['post_mime_type'] : '';
@@ -409,34 +397,10 @@ if ( ! class_exists( 'Ali_Product_Table' ) ) {
 				'guid'
 			);
 
-			$emoji_fields = array( 'post_title', 'post_content', 'post_excerpt' );
-
-//		foreach ( $emoji_fields as $emoji_field ) {
-//			if ( isset( $data[ $emoji_field ] ) ) {
-//				$charset = $wpdb->get_col_charset( $wpdb->posts, $emoji_field );
-//
-//				if ( 'utf8' === $charset ) {
-//					$data[ $emoji_field ] = wp_encode_emoji( $data[ $emoji_field ] );
-//				}
-//			}
-//		}
-
-
 			$data  = wp_unslash( $data );
 			$where = array( 'ID' => $post_id );
 
 			if ( $update ) {
-				/**
-				 * Fires immediately before an existing post is updated in the database.
-				 *
-				 * @param int $post_id Post ID.
-				 * @param array $data Array of unslashed post data.
-				 *
-				 * @since 2.5.0
-				 *
-				 */
-//			do_action( 'pre_post_update', $post_id, $data );
-
 				if ( false === $wpdb->update( $wpdb->prefix . 'ald_posts', $data, $where ) ) {// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 					return $wp_error ? new WP_Error( 'ald_db_update_error', __( 'Could not update post in the database.' ), $wpdb->last_error ) : 0;
 				}
@@ -461,100 +425,16 @@ if ( ! class_exists( 'Ali_Product_Table' ) ) {
 			}
 
 			if ( empty( $data['post_name'] ) && ! in_array( $data['post_status'], array( 'draft', 'pending', 'auto-draft' ), true ) ) {
-//			$data['post_name'] = wp_unique_post_slug( sanitize_title( $data['post_title'], $post_id ), $post_id, $data['post_status'], $post_type, $post_parent );
 				$data['post_name'] = sanitize_title( $data['post_title'], $post_id );
 
 				$wpdb->update( $wpdb->prefix . 'ald_posts', array( 'post_name' => $data['post_name'] ), $where );// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-//			clean_post_cache( $post_id );
 			}
-
-//		if ( is_object_in_taxonomy( $post_type, 'category' ) ) {
-//			wp_set_post_categories( $post_id, $post_category );
-//		}
-
-//		if ( isset( $postarr['tags_input'] ) && is_object_in_taxonomy( $post_type, 'post_tag' ) ) {
-//			wp_set_post_tags( $post_id, $postarr['tags_input'] );
-//		}
-
-			// Add default term for all associated custom taxonomies.
-//		if ( 'auto-draft' !== $post_status ) {
-//			foreach ( get_object_taxonomies( $post_type, 'object' ) as $taxonomy => $tax_object ) {
-//
-//				if ( ! empty( $tax_object->default_term ) ) {
-//
-//					// Filter out empty terms.
-//					if ( isset( $postarr['tax_input'][ $taxonomy ] ) && is_array( $postarr['tax_input'][ $taxonomy ] ) ) {
-//						$postarr['tax_input'][ $taxonomy ] = array_filter( $postarr['tax_input'][ $taxonomy ] );
-//					}
-//
-//					// Passed custom taxonomy list overwrites the existing list if not empty.
-//					$terms = wp_get_object_terms( $post_id, $taxonomy, array( 'fields' => 'ids' ) );
-//					if ( ! empty( $terms ) && empty( $postarr['tax_input'][ $taxonomy ] ) ) {
-//						$postarr['tax_input'][ $taxonomy ] = $terms;
-//					}
-//
-//					if ( empty( $postarr['tax_input'][ $taxonomy ] ) ) {
-//						$default_term_id = get_option( 'default_term_' . $taxonomy );
-//						if ( ! empty( $default_term_id ) ) {
-//							$postarr['tax_input'][ $taxonomy ] = array( (int) $default_term_id );
-//						}
-//					}
-//				}
-//			}
-//		}
-
-			// New-style support for all custom taxonomies.
-//		if ( ! empty( $postarr['tax_input'] ) ) {
-//			foreach ( $postarr['tax_input'] as $taxonomy => $tags ) {
-//				$taxonomy_obj = get_taxonomy( $taxonomy );
-//
-//				if ( ! $taxonomy_obj ) {
-//					/* translators: %s: Taxonomy name. */
-//					_doing_it_wrong( __FUNCTION__, sprintf( __( 'Invalid taxonomy: %s.' ), $taxonomy ), '4.4.0' );
-//					continue;
-//				}
-//
-//				// array = hierarchical, string = non-hierarchical.
-//				if ( is_array( $tags ) ) {
-//					$tags = array_filter( $tags );
-//				}
-//
-//				if ( current_user_can( $taxonomy_obj->cap->assign_terms ) ) {
-//					wp_set_post_terms( $post_id, $tags, $taxonomy );
-//				}
-//			}
-//		}
 
 			if ( ! empty( $postarr['meta_input'] ) ) {
 				foreach ( $postarr['meta_input'] as $field => $value ) {
 					self::_update_post_meta( $post_id, $field, $value );
 				}
 			}
-
-
-			// Set or remove featured image.
-//		if ( isset( $postarr['_thumbnail_id'] ) ) {
-//			$thumbnail_support = current_theme_supports( 'post-thumbnails', $post_type ) && post_type_supports( $post_type, 'thumbnail' ) || 'revision' === $post_type;
-//
-//			if ( ! $thumbnail_support && 'attachment' === $post_type && $post_mime_type ) {
-//				if ( wp_attachment_is( 'audio', $post_id ) ) {
-//					$thumbnail_support = post_type_supports( 'attachment:audio', 'thumbnail' ) || current_theme_supports( 'post-thumbnails', 'attachment:audio' );
-//				} elseif ( wp_attachment_is( 'video', $post_id ) ) {
-//					$thumbnail_support = post_type_supports( 'attachment:video', 'thumbnail' ) || current_theme_supports( 'post-thumbnails', 'attachment:video' );
-//				}
-//			}
-//
-//			if ( $thumbnail_support ) {
-//				$thumbnail_id = (int) $postarr['_thumbnail_id'];
-//				if ( - 1 === $thumbnail_id ) {
-//					delete_post_thumbnail( $post_id );
-//				} else {
-//					set_post_thumbnail( $post_id, $thumbnail_id );
-//				}
-//			}
-//		}
-
-//		clean_post_cache( $post_id );
 
 			$post = self::_get_post( $post_id );
 
@@ -643,15 +523,10 @@ if ( ! class_exists( 'Ali_Product_Table' ) ) {
 			}
 			$post = self::_get_post( $post );
 
-//		if ( ! $force_delete && 'trash' !== get_post_status( $postid ) && EMPTY_TRASH_DAYS ) {
-//			return self::trash_post( $postid );
-//		}
-
 			$check = apply_filters( 'viwad_pre_delete_post', null, $post, $force_delete );
 			if ( null !== $check ) {
 				return $check;
 			}
-//		do_action( 'before_delete_post', $postid, $post );
 
 			self::_delete_post_meta( $postid, '_wp_trash_meta_status' );
 			self::_delete_post_meta( $postid, '_wp_trash_meta_time' );
@@ -676,27 +551,13 @@ if ( ! class_exists( 'Ali_Product_Table' ) ) {
 				delete_metadata_by_mid( 'ald_post', $mid );
 			}
 
-//		do_action( 'delete_post', $postid, $post );
-
 			$result = $wpdb->delete( $wpdb->ald_posts, array( 'ID' => $postid ) );// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 			if ( ! $result ) {
 				return false;
 			}
 
-//		do_action( 'deleted_post', $postid, $post );
-
-//		clean_post_cache( $post );
-
-			if ( is_post_type_hierarchical( $post->post_type ) && $children ) {
-				foreach ( $children as $child ) {
-//				clean_post_cache( $child );
-				}
-			}
-
 			wp_clear_scheduled_hook( 'publish_future_post', array( $postid ) );
-
-//		do_action( 'after_delete_post', $postid, $post );
 
 			return $post;
 		}
@@ -740,8 +601,6 @@ if ( ! class_exists( 'Ali_Product_Table' ) ) {
 				return false;
 			}
 
-//		do_action( 'trashed_post', $post_id );
-
 			return $post;
 		}
 
@@ -767,10 +626,6 @@ if ( ! class_exists( 'Ali_Product_Table' ) ) {
 
 		public static function count_posts( $type = 'post', $perm = '' ) {
 			global $wpdb;
-
-//		if ( ! post_type_exists( $type ) ) {
-//			return new stdClass();
-//		}
 
 			$cache_key = _count_posts_cache_key( $type, $perm );
 
@@ -861,33 +716,7 @@ if ( ! class_exists( 'Ali_Product_Table' ) ) {
 				return;
 			}
 
-//		$post_before = self::_get_post( $post->ID );
-
-
 			$wpdb->update( $wpdb->posts, array( 'post_status' => 'publish' ), array( 'ID' => $post->ID ) );// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-
-//		clean_post_cache( $post->ID );
-
-//		$old_status        = $post->post_status;
-//		$post->post_status = 'publish';
-//		wp_transition_post_status( 'publish', $old_status, $post );
-//
-//		/** This action is documented in wp-includes/post.php */
-//		do_action( "edit_post_{$post->post_type}", $post->ID, $post );
-//
-//		/** This action is documented in wp-includes/post.php */
-//		do_action( 'edit_post', $post->ID, $post );
-//
-//		/** This action is documented in wp-includes/post.php */
-//		do_action( "save_post_{$post->post_type}", $post->ID, $post, true );
-//
-//		/** This action is documented in wp-includes/post.php */
-//		do_action( 'save_post', $post->ID, $post, true );
-//
-//		/** This action is documented in wp-includes/post.php */
-//		do_action( 'wp_insert_post', $post->ID, $post, true );
-//
-//		wp_after_insert_post( $post, true, $post_before );
 		}
 
 		public static function wp_query( $args ) {

@@ -171,4 +171,62 @@ final class ALD_Post {
 
 		return $post;
 	}
+
+	/**
+	 * Remove import-only ALD draft payload after the product is linked to WooCommerce.
+	 * Keeps the draft row and metas still required for Imported list, override, and fulfill.
+	 *
+	 * @param int $ald_product_id ALD draft product ID.
+	 *
+	 * @return bool
+	 */
+	public static function cleanup_imported_draft_payload( $ald_product_id ) {
+		$ald_product_id = absint( $ald_product_id );
+		if ( ! $ald_product_id ) {
+			return false;
+		}
+
+		$woo_id = absint( Ali_Product_Table::get_post_meta( $ald_product_id, '_vi_wad_woo_id', true ) );
+		if ( ! $woo_id ) {
+			return false;
+		}
+
+		$meta_keys = apply_filters(
+			'vi_wad_cleanup_imported_draft_meta_keys',
+			array(
+				'_vi_wad_description_images',
+				'_vi_wad_variation_images',
+				'_vi_wad_list_attributes',
+				'_vi_wad_split_variations',
+				'_vi_wad_map_woo_id',
+			),
+			$ald_product_id,
+			$woo_id
+		);
+
+		if ( is_array( $meta_keys ) ) {
+			foreach ( $meta_keys as $meta_key ) {
+				$meta_key = (string) $meta_key;
+				if ( $meta_key === '' ) {
+					continue;
+				}
+				Ali_Product_Table::delete_post_meta( $ald_product_id, $meta_key );
+			}
+		}
+
+		$clear_content = apply_filters( 'vi_wad_cleanup_imported_draft_clear_content', true, $ald_product_id, $woo_id );
+		if ( $clear_content ) {
+			Ali_Product_Table::wp_update_post(
+				array(
+					'ID'           => $ald_product_id,
+					'post_content' => '',
+					'post_status' => 'publish',
+				)
+			);
+		}
+
+		do_action( 'vi_wad_cleaned_imported_draft_payload', $ald_product_id, $woo_id );
+
+		return true;
+	}
 }
